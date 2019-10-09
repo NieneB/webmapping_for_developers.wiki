@@ -10,7 +10,7 @@ The team from [Webmapper](http://www.webmapper.nl "What the map can be") develop
 
 ## Presentation
 
-This workshop will start with a [presentation]() to introduce the basic concepts that are needed to do this workshop. 
+This workshop will start with a [presentation](https://github.com/NieneB/webmapping_for_developers) to introduce the basic concepts that are needed to do this workshop. 
 
 ## Short outline of the workshop
 

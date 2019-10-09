@@ -134,7 +134,7 @@ Now you have made your first web map!
 Do you see your map? Great! 
 
 
-## Customizing
+## Map options
 
 Play around with your map to practice using different tiles, coordinates and zoom levels. For example make a map for a project you are currently working on.
 
@@ -163,17 +163,16 @@ Finding easy creation of bounding boxes see: https://boundingbox.klokantech.com/
 > ###  :bangbang: Tip!  
 > Using these kind of map options, limits the use of the map to a great extent! When using a paid subscription plan on a tile provider this can be very useful. But also the IX design can be improved with these settings. People are directed to what you want to show them on the map and cannot "get lost" or use the map for different purposes. So do not forget about the map options. :)
 
+:arrow_forward: Set the initial zoom level and center location of your map to the project area you are currently working on. 
+
+:arrow_forward: Looking for a specific place to centre on? Find your coordinates here: [mapcoordinates.net](http://www.mapcoordinates.net/en)
+
 ### Different tiles
 
 There are many different tile providers! Just copy their example code, replacing your own code starting from `L.tileLayer (... );` Have a look at this [Leaflet provider preview](https://leaflet-extras.github.io/leaflet-providers/preview/) application.
 
 :arrow_forward: Try out some different styles in your map! 
 
-### Initial position and zoom level
-
-:arrow_forward: Set the initial zoom level and center location of your map to the project area you are currently working on. 
-
-:arrow_forward: Looking for a specific place to centre on? Find your coordinates here: [mapcoordinates.net](http://www.mapcoordinates.net/en)
 
 ### Plug-in Hash
 
@@ -204,7 +203,7 @@ That's it!
 
 
 
-# Dealing with Map Events 
+## Dealing with Map Events 
 
 Every time something happens in Leaflet, e.g. user clicks on a marker or map zoom changes, the corresponding object sends an event which you can subscribe to with a function. It allows you to react to user interaction:
 
