@@ -4,15 +4,15 @@
 
 ### Raster tiles 
 
-1. [[Leaflet step 1]]
-1. [[Leaflet step 2]]
-1. [[Leaflet step 3]]
+1. [[Leaflet part 1]]
+1. [[Leaflet part 2]]
+1. [[Leaflet part 3]]
 
 
 ### Vector tiles
 
-1. [[MapboxGL step 1]]
-1. [[MapboxGL step 2]]
-1. [[MapboxGL step 3]]
+1. [[MapboxGL part 1]]
+1. [[MapboxGL part 2]]
+1. [[MapboxGL part 3]]
 
 
