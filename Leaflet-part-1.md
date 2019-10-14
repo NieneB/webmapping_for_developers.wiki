@@ -12,7 +12,7 @@ Web maps are made up of many small, square images called tiles. These tiles are 
 
 ![slippy map](http://maptime.io/anatomy-of-a-web-map/images/tiles-loading.gif)
 
-Each zoom level has its own set of tiles. Zoom level 0 has 1 tile for the world. With each additional zoom level, the number of tiles increases exponentially. So zoom level 1 has 4 tiles for the world. Zoom level 2 has 16 tiles for the world ect. 
+Each zoom level has its own set of tiles. Zoom level 0 has 1 tile for the world. With each additional zoom level, the number of tiles increases exponentially. So zoom level 1 has 4 tiles for the world. Zoom level 2 has 16 tiles for the world ect. Learn more about the [google tiling scheme](https://www.maptiler.com/google-maps-coordinates-tile-bounds-projection/).
 
 ![Zoom levels](img/slippy_maps.jpeg)
 
@@ -21,16 +21,18 @@ As you can see, map tiles are static raster images on the web. These tiles need 
 
 ## Workshop 
 
-In [[Leaflet step 1]] we will set up the basics to show a standard background map with Leaflet.
+In [[Leaflet part 1]] we will set up the basics to show a standard background map with Leaflet.
 
-In [[Leaflet step 2]] we will add custom markers, circles and polygons to our map.
+In [[Leaflet part 2]] we will add custom markers, circles and polygons to our map.
 
-In [[Leaflet step 3]] we will change the projection to RDNew(EPSG:28992) and add a WMS service from the CBS. 
+In [[Leaflet part 3]] we will change the projection to RDNew(EPSG:28992) and add a WMS service from the CBS. 
 
 
 ## Setting up the basics
 
-During the workshop we will work with a simple HTML page example. The examples can also be found in the git repository. Feel free to set up a folder and structure for yourself or work in any framework you'd like. 
+During the workshop we will work with a simple HTML page example. The examples can also be found in the git repository.  Feel free to set up a folder and structure for yourself or work in any framework you'd like. 
+
+>For this workshop, we assume you already know HTML,CSS and some JavaScript. If not see the [Webmapping for Beginners](https://github.com/NieneB/webmapping_for_beginners_v2/wiki) workshop. This is almost the same workshop but includes more explanation about the basic concepts of HTML, CSS and JavaScript. 
 
 :arrow_forward: Create a basic HTML document. 
 
@@ -42,6 +44,7 @@ During the workshop we will work with a simple HTML page example. The examples c
     </head>
   <body>
     <H1>Example</H1>
+    <script></script>
   </body>
 </html>
 ```
