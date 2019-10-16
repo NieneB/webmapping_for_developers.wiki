@@ -15,6 +15,28 @@ Loading in vector data to your map is much more extensive then raster data. Beca
 Therefore it is wise to only add a limited amount of vector data to your web map. Otherwise you will use too much loading time, making your map slow, or even the browser could die of too much data been tried to load in..  
 
 
+### Pop-up
+
+
+Let’s improve our example by using a popup instead of an alert:
+
+```js
+
+var popup = L.popup();
+
+function onMapClick(e) {
+  popup
+    .setLatLng(e.latlng)
+    .setContent("You clicked the map at " + e.latlng.toString())
+    .openOn(map);
+}
+
+map.on('click', onMapClick);
+```
+
+
+
+Try clicking on the map and you will see the coordinates in a popup.
 
 ### Markers, circles and polygons
 Now we will add some small amounts of custom markers, circles and polygons to your map. 

@@ -89,6 +89,9 @@ Initialize a map by creating a `L.map` instance with JavaScript.
   var map = L.map('map').setView([51.9741, 5.6688], 15);
 </script>
 ```
+
+:information_source: `var map =  L.map("map")` initializes the `map` variable and links it to our `<div id="map"></div>`. This will link the map content to the `<div>` content.
+
 :information_source: `setView()` centres the map at `([latitude, longitude], zoom level)`. The projection is Google Mercator. 
 
 Apart from the `setView` we did not pass any options when creating the map instance. So by default, all mouse and touch interactions on the map are enabled and it has zoom and attribution controls.
@@ -123,14 +126,11 @@ A **Base layer** can also be called a basemap, reference map, TileLayer or tile 
 </script>
 ```
 
-:information_source: `var map =  L.map("map")` initializes the `map` variable and links it to our `<div id="map"></div>`. This will link the map content to the `<div>` content.
+:information_source: We create a base-layer with `L.tileLayer('http://...')` this grasps the static tiles from the internet and Leaflet knows how handle them to make and interactive map.
 
-:information_source: Next we add our base-layer tiles. `L.tileLayer('http://...')` graps one from the internet. 
+:information_source: `backgroundMap.addTo()` adds the tile layer to the map. Your map can contain multiple layers. You will see later on. 
 
-:information_source: `backgroundMap.addTo()` adds the tile layer to the map.
-
-
-Now you have made your first web map!
+Now you have made our first basic web map!
 
 :arrow_forward: Open your HTML file in your browser!
 
@@ -154,13 +154,13 @@ let map = L.map('map', options );
 
 :link: Use the Leaflet documentation to see all the [map options](https://leafletjs.com/reference-1.5.0.html#map-example)
 
-:arrow_forward: Change the map options. Change the center coordinates, zoom level and the bound. For example, focus the map on a company you work for. (or use you home address).
+:arrow_forward: Change the map options. Change the center coordinates, zoom level and the bounds. For example, focus the map on a company you work for. (or use you home address).
 
 :information_source: Looking for a specific place to centre on? Find your coordinates here: [mapcoordinates.net](http://www.mapcoordinates.net/en)
 
 :information_source: The `minZoom` and `maxZoom` restrict the map from zooming in or out further then those zoom levels. If you want to know how far "zoomed" in you are, have a look at [this description](https://wiki.openstreetmap.org/wiki/Zoom_levels) of scales and examples about zoom levels. 
 
-:information_source: The `maxBounds` are the coordinates of a bounding box to which the user is restricted. :link: [latlngbounds](https://leafletjs.com/reference-1.5.0.html#latlngbounds) documentation. 
+:information_source: The `maxBounds` are the coordinates of a bounding box to which the user is restricted. Check the [latlngbounds](https://leafletjs.com/reference-1.5.0.html#latlngbounds) documentation. 
 
 :link: Finding easy creation of bounding boxes see: https://boundingbox.klokantech.com/
 
