@@ -60,33 +60,35 @@ let circle =  L.circle([52.372825, 4.900321], 500, {
 :information_source: The circle takes an point (array of 2 coordinates) and a radius **(in meters)** as input! You can also define the radius of your circle in pixels. But then we need to take the `L.circleMarker` instance. [documentation](https://leafletjs.com/reference-1.5.0.html#circlemarker)
 
 
-### Custom icon on marker 
+### Marker with custom icon
 
-Instead of a simple marker, a circle or a circleMarker we can define our own markers! Leaflet has a `L.icon()` function for this. see [documentation](https://leafletjs.com/reference-1.5.0.html#icon)
+Instead of a simple marker, a circle or a circleMarker we can define our icon to display the marker! Leaflet has a `L.icon()` function for this. See [documentation](https://leafletjs.com/reference-1.5.0.html#icon)
 
+Create an icon first. Find yourself a image you want to use or get the one from our repository. It can be a .png file but also .gif files are possible! 
 
-Find a marker. A png image of 20 by 20 pixels. You can use any picture or download the one from our repository. 
+:arrow_forward: Download the [file.png](https://file.png) file.
 
-:arrow_forward: Download the [big_foot_orange.png](https://raw.githubusercontent.com/NieneB/Webmapping_for_beginners/gh-pages/workshop/big_foot_orange.png) file and place it in `yourDirectory` next to the index.html file.
-
-:arrow_forward: Replace the previous code for the marker and GeoJSON layer with the following code: 
+:arrow_forward: Create an icon: 
 
 ```js
 let customIcon = L.icon({
-  iconUrl: 'big_foot_orange.png',
-  iconSize: [15, 25], // size of the icon
+  iconUrl: 'logo.jpg',
+  iconSize: [25, 25], // size of the icon
 });
 ```
 
-First we define an icon with `L.icon()`. We have given the object a couple of options. Many options are available, but we just need two for now. The URL is the path to the image file, in this case the big_foot_orange.png file.  It is in the same directory as the HTML page.
+First we define an icon with `L.icon()`. We have given the object a couple of options. Many options are available, but we just need two for now. The URL is the path to the image file, in this case the logo.jpg file. 
 
 See the [marker docs](http://leafletjs.com/reference-1.1.0.html#marker) and the [icon docs](http://leafletjs.com/reference-1.1.0.html#icon) for all the possibilities!
 
-Then the GeoJSON layer gets an L.marker instead of a L.circleMarker and the icon is passed in this.
+:arrow_forward: Add the icon option to one of your markers:
 
-:arrow_forward: Find yourself another nice marker to pass to your map. It can be a .png file but also .gif files are possible! 
+```js
+let markerLogo = L.marker([52.372825, 4.900321], {icon: customIcon}).addTo(map);
+```
 
 
+:arrow_right: Let's go to [[Leaflet part 3]] to add more kinds of geo data to our map! 
 
 
 
