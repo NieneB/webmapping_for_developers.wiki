@@ -1,6 +1,7 @@
-In Leaflet step 4 we will add a GeoJSON file containing geo-spatial data to our map.
+In [[Leaflet part 4]] we will add some geo data with infomation to our map. Using a GeoJSON file or a WFS containing geo-spatial data with attirbutes. The most important part is that now the styling and interaction is on the client side and so up to us! 
 
 ### GeoJSON
+
 
 [GeoJSON](http://geojson.org/) is the standard data type to create web maps with. You can add this data as another map layer.
 The geodata that we want to add will be a GeoJSON file. JSON stands for JavaScript Object Notation. GeoJSON is a format for encoding a variety of geographic data structures. It’s also fairly human readable if you open it in a text editor. 
@@ -20,64 +21,6 @@ This is what  a point feature looks like:
 }
 ```
 
-[geojson.io](http://geojson.io/#map=9/51.9036/4.9988) is a nice website where you can draw and validate a GeoJSON object. 
-
-:arrow_forward: Go to [geojson.io](http://geojson.io/#map=9/51.9036/4.9988) and draw a simple(!) polygon in Wageningen. Make it simple because every click is a set of extra coorinates and we don't want our data to become too big! 
-
-This is my GeoJSON polygon:
-
-
-``` JSON
-{
-  "type": "FeatureCollection",
-  "features": [
-    {
-      "type": "Feature",
-      "properties": {},
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [
-              5.664052963256836,
-              51.983241434598284
-            ],
-            [
-              5.65272331237793,
-              51.98186699036
-            ],
-            [
-              5.64396858215332,
-              51.97737332064479
-            ],
-            [
-              5.657873153686523,
-              51.96246168188569
-            ],
-            [
-              5.688686370849609,
-              51.9690720630921
-            ],
-            [
-              5.683708190917969,
-              51.97864216717502
-            ],
-            [
-              5.673494338989258,
-              51.98429867069855
-            ],
-            [
-              5.664052963256836,
-              51.983241434598284
-            ]
-          ]
-        ]
-      }
-    }
-  ]
-}
-```
-
 :information_source: The GeoJSON file starts with defining its `type` and `features`. The `type` is a FeatureCollection, meaning it can contain multiple geometries of type, point, line and polygons combined. 
 
 :information_source: All the geometries are in the `features` array. The array starts with a square bracket `[` and closes with `]`. Here we only have one polygon in our features array. 
@@ -94,10 +37,14 @@ The GeoJSON format specification can be found [here](http://geojson.org/) and [h
 
 Let's add this simple feature to our map. We can just put it in our code. 
 
-:arrow_forward: Copy your GeoJSON object in your code, above the map definition! Make sure to declare it a variable by giving it a name:
+[geojson.io](http://geojson.io/#map=9/51.9036/4.9988) is a nice website where you can draw and validate a GeoJSON object. 
+
+:arrow_forward: Go to [geojson.io](http://geojson.io/#map=9/51.9036/4.9988) and draw a simple(!) polygon. Make it simple because every click is a set of extra coordinates and we don't want our data to become too big! 
+
+:arrow_forward: Copy your GeoJSON object in your code, above the map definition:
 
 ````js
-var myGeojson = {
+let myGeojson = {
  "type": "FeatureCollection",
   "features": [
     // ... 
@@ -105,18 +52,24 @@ var myGeojson = {
 }
 ````
 
-:arrow_forward: Add the GeoJSON layer to your map. Place this after the map definition.
+:arrow_forward: Add the GeoJSON layer to your map. Place this after the map definition:
 
 ````js
 // ADD the geoJSON Layer
 L.geoJSON(myGeojson).addTo(map);
 ````
 
+Leaflet will give it a standard style. 
+
+
 So what if you have your own dataset, containing many features? It is going to look like a mess if we want to add that inline in the code.. In the next step we will learn how to add a separate file with data to our map. 
 
-### Adding a separate GeoJSON file to the map. 
+### WFS as GeoJSON
 
-We prepared a dataset for you that contains some sample points around Wageningen. But feel free to use any of your own data of your project.
+
+### File GeoJSON
+
+We prepared a dataset for you that contains some sample points. But feel free to use any of your own data of your project.
 
 :bangbang: If you use your own data:
 
@@ -133,23 +86,6 @@ We prepared a dataset for you that contains some sample points around Wageningen
 :arrow_forward: Right click: `Save Page As...`
 
 :arrow_forward: Place the sample_points.geojson file ( or your own file ) in `yourDirectory` next to your html file! 
-
-## Running a local server
-
-When developing a website, a web designer needs to be able to see his webpages the same way the end user would. Sometimes simply clicking on and viewing your HTML files in the web browser is enough, but if you want to test dynamic content, you will need to set up a local web server. Doing this is quite simple and can easily be accomplished on Windows, Mac, and Linux. There are many types of web servers available, but we will be using the Python's SimpleHTTPServer as it is very easy to set up.
-
-If we want to add a separate data file to our own map, we need to run a local server.
-
-```
-python -m SimpleHTTPServer [port]
-```
-
-If you do not know how to do this then follow the [[Running a local server]] first!
-
-
-:bangbang: Make sure your server is running in `your working directory` ! Otherwise the code will not work. 
-
-Is the server running? In the right place? Then we can add the code.
 
 ## Adding a GeoJSON layer to Leaflet.
 
@@ -214,83 +150,19 @@ Instead of the default, we spawn a L.circleMarker here with our predefined optio
 Now it is time to add the real data to our GeoJSON object, because there is nothing to see yet!
 
 
-## Get GeoJSON data with XMLHttpRequest 
-
-We need to get our data to our website. 
-
-:arrow_forward: Copy the following code between your `<script>` tags and after your previous code.
-
 ```js
-// new Http Request
-var xhttp = new XMLHttpRequest();
+var bigfootIcon = L.icon({
+  iconUrl: 'big_foot_orange.png',
+  iconSize:     [15, 25], // size of the icon
+});
 
-// set the request method and data file
-xhttp.open('GET', encodeURI("/sample_points.geojson"));
-
-//specify what must be done with the geojson data to the layer when request is successfully
-xhttp.onload = function() {
-  if (xhttp.readyState === 4) {
-      // add the json data to the geojson layer we created before!
-      geojson.addData(JSON.parse(xhttp.responseText));
-    } else {
-      alert('Request failed.  Returned status of ' + xhttp.status);
-    }
-};
-
-// send the request
-xhttp.send();
-```
-
-> ### XMLHttpRequest
-> XMLHttpRequest (XHR) is an API in the form of an object whose methods transfer data between a web browser and a web server. The object is provided by the browser's JavaScript environment. 
-> All modern browsers have a built-in XMLHttpRequest object to request data from a server. The XMLHttpRequest object is a developers dream, because you can:
->
->    Update a web page without reloading the page
->    Request data from a server - after the page has loaded
->    Receive data from a server  - after the page has loaded
->    Send data to a server - in the background
-
-
-The first line in the example above creates an new XMLHttpRequest object:
-
-```js
-var xhttp = new XMLHttpRequest();
-```
-
-The second line sets a open method which uses the `GET` method on the url on our own local server. 
-
-```js
-xhttp.open('GET', encodeURI("/sample_points.geojson"));
-```
-
-The third part sets what will be invoked on the onreadystatechange. readyState 4 means the HTTP response content has finished loading, the readyState property of the XMLHttpRequest object should be assigned a value of 4 (DONE). Now we can do something with the response! the responseText, is our geoJSON data set! So the geoJSON text from our file is parsed to our geojson layer which we created before!
-
-```js
-xhttp.onload = function() {
-  if (xhttp.readyState === 4) { 
-    geojson.addData(JSON.parse(xhttp.responseText));
+//create the geojson layer
+var geojson = L.geoJson(null,{
+  pointToLayer: function (geoJsonPoint, latlng) {
+  return L.marker(latlng, {icon: bigfootIcon});
   }
-  ...
-}; 
+  }).addTo(map);
 ```
-
-If the readyState is not done, the `else` statement will alert a warning with the xhttp.readyState it is in. 
-
-```js
-else {
-  alert('Request failed.  Returned status of ' + xhttp.readyState);
-}
-```
-
-Eventually we will have to send the request.
-
-```js
-xhttp.send();
-```
-
-So let's have a look if it worked:
-
-:arrow_forward: Refresh your localhost:8000/index.html page. Do you see your data?
 
 
 ## Data driven styling
@@ -320,7 +192,10 @@ var geojson = L.geoJson(null, {
 }).addTo(map);
 ```
 
-:arrow_right: Put your map online with the [[Hosting on Github]] tutorial!
 
-:arrow_right: Continue to [[Introduction D3]]
+
+
+
+
+
 

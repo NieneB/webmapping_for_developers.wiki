@@ -160,6 +160,8 @@ let cbs = L.tileLayer.wms('https://geodata.nationaalgeoregister.nl/wijkenbuurten
     }).addTo(map);
 ```
 
+On [PDOK.nl](https://www.pdok.nl/) and [nationaalgeoregister.nl](http://nationaalgeoregister.nl/) we can find many more WMS services! 
+
 Until now we only put images on our map, as **tiles** and as **WMS** image. Let's see how to add more complicated vector data with goeJSON and a WFS service in [[Leaflet part 4]]
 
 :arrow_right: To [[Leaflet part 4]]!! 
