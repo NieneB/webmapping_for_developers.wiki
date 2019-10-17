@@ -7,7 +7,7 @@
 1. [[Leaflet part 1]]
 1. [[Leaflet part 2]]
 1. [[Leaflet part 3]]
-
+1. [[Leaflet part 4]]
 
 ### Vector tiles
 
