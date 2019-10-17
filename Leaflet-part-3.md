@@ -8,6 +8,8 @@ There is one caveat: maps from Google, Bing, OpenStreetMap come in the Web Merca
 
 The geographic web services from PDOK come in the Amersfoort RDNew projection by default, whereas Leaflet expects map tiles in the Web Mercator projection. Furthermore, the zoom levels for the [Dutch tiling scheme](http://www.geonovum.nl/sites/default/files/nederlandse_richtlijn_tiling_-_versie_1.1.pdf) are at different map scales.
 
+![rdnew](img/rd_new.gif)
+
 So lets change our Leaflet map projection to RDNew! 
 We need some extra plugins to do the heavy lifting for us, Proj4js and Proj4Leaflet:
 
@@ -16,7 +18,7 @@ We need some extra plugins to do the heavy lifting for us, Proj4js and Proj4Leaf
 <script src="https://cdnjs.cloudflare.com/ajax/libs/proj4leaflet/1.0.2/proj4leaflet.js"></script>
 ````
 
-:arrow_forward: Add the plugins of these 2 libraries to your html after the leaflet library: 
+:arrow_forward: Add the plugins of these 2 libraries to your html document: 
 
 ````html
 <body>
@@ -37,7 +39,7 @@ Now, we can define the projection and the Dutch tiling scheme in our own code.
 :arrow_forward: Add the following code to your script:
 
 ````js
-var RDnew = new L.Proj.CRS( 'EPSG:28992','+proj=sterea +lat_0=52.15616055555555 +lon_0=5.38763888888889 +k=0.9999079 +x_0=155000 +y_0=463000 +ellps=bessel +units=m +towgs84=565.2369,50.0087,465.658,-0.406857330322398,0.350732676542563,-1.8703473836068,4.0812 +no_defs',
+let RDnew = new L.Proj.CRS( 'EPSG:28992','+proj=sterea +lat_0=52.15616055555555 +lon_0=5.38763888888889 +k=0.9999079 +x_0=155000 +y_0=463000 +ellps=bessel +units=m +towgs84=565.2369,50.0087,465.658,-0.406857330322398,0.350732676542563,-1.8703473836068,4.0812 +no_defs',
     {
         resolutions: [3440.640, 1720.320, 860.160, 430.080, 215.040, 107.520, 53.760, 26.880, 13.440, 6.720, 3.360, 1.680, 0.840, 0.420, 0.210],
         bounds: L.bounds([-285401.92, 22598.08], [595401.9199999999, 903401.9199999999]),
@@ -46,7 +48,7 @@ var RDnew = new L.Proj.CRS( 'EPSG:28992','+proj=sterea +lat_0=52.15616055555555 
 );
 ````
 
-:information_source: With `var RDnew = L.Proj.CRS` we make a variable with a new Coordinate Reference System. 
+:information_source: With `let RDnew = L.Proj.CRS` we make a variable with a new Coordinate Reference System. 
 
 :information_source: The string we give is the official definition of the Rijksdriehoekstelsel.  See also the official documentation on [EPSG](https://epsg.io/28992)
 
@@ -55,13 +57,13 @@ var RDnew = new L.Proj.CRS( 'EPSG:28992','+proj=sterea +lat_0=52.15616055555555 
 
 Now we only have to tell our `map` to use the custom defined Coordinate reference system. 
 
-:arrow_forward: Add the option of the CRS to your map object and point it to the RDnew variable. 
+:arrow_forward: Add the option of the CRS to your map object and point it to the RDnew object we made. 
 
 ```js
-var map = L.map('map', {
+let map = L.map('map', {
     crs: RDnew,
     zoom: 12, //Zoom scale RD new
-    center: [51.9741, 5.6688] //webmercator coördinaten
+    center: [51.9741, 5.6688] //webmercator coördinates
 });
 ```
 :information_source: NOTE! The map will use the zoom levels of the RDnew projection but the coordinates of the center are still in Web Mercator. Leaflet will solve this automagically.  
@@ -71,10 +73,10 @@ Now we are ready to use a background map of PDOK, instead of the Open Street Map
 
 :arrow_forward: Remove the OSM background map we used before.
 
-:arrow_forward: Add the BRT backgroundmap to your map. 
+:arrow_forward: Add the BRT background map to your map. 
 
 ```js
-var pdokachtergrondkaart = new L.TileLayer('http://geodata.nationaalgeoregister.nl/tms/1.0.0/brtachtergrondkaart/{z}/{x}/{y}.png', {
+let pdokachtergrondkaart = new L.TileLayer('http://geodata.nationaalgeoregister.nl/tms/1.0.0/brtachtergrondkaart/{z}/{x}/{y}.png', {
     minZoom: 0,
     maxZoom: 13,
     tms: true,
@@ -83,8 +85,6 @@ var pdokachtergrondkaart = new L.TileLayer('http://geodata.nationaalgeoregister.
 
 pdokachtergrondkaart.addTo(map);
 ```
-:arrow_forward: Refresh your browser. 
-
 :arrow_forward: Adjust the zoom level to match with your chosen view again.
 
 PDOK provides a few styles of the map:
@@ -96,14 +96,35 @@ PDOK provides a few styles of the map:
 
 See the [NGR](http://www.nationaalgeoregister.nl/geonetwork/srv/dut/catalog.search#/metadata/3373be8c-8539-4763-bc22-eba23ac1898f) for all the available tile urls. 
 
-:arrow_forward: Which map do you want to use? 
-
-
 :bangbang: Did you see that your markers, circle and polygon are still on the right location? Even though you gave the coordinates in WGS84 system. Leaflet transforms these coordinates on the fly! How awesome is that?! 
 
-## Adding a WMS 
+## What is a TMS? 
+The geo domain has developed some good standards to transfer geo data over the web. This is the where the Open Geospatial Consortium (OGC) standards for geographic web services were first implemented. But the problem is these service work good in GIS software, it is not always as convenience to use it on the web. There is a big wall between those two domains. Recent years a lot more standards have been added by the OGC which are much more web compliant. 
+
+![muur](img/muur.png)
+
+
+The tiles PDOK provide are are TMS. A [Tile Map Service](https://en.wikipedia.org/wiki/Tile_Map_Service) is the OSG standard equivalent for a XYZ tile map. The XYZ scheme is widely used on the web, by for example google. The difference between the 2 is the origin. For a XYZ scheme it is top left, for the TMS it is bottom left. Therefore the y-axes has to be flipped. Leaflet solves this with our `tms: true` property. 
+
+
+## WMS services
+
+Showing large amounts of geo data on the web requires some tricks. Actually the raster tiles, XYZ and TMS, are one of these tricks. A lot of geo data is converted into an png image and transferred over the web. Keep in mind it is only an image and the objects properties are lost. We can **see** it is a house, a tree or a road. Because we can interpret the colors and meanings. But the **computer does not** know what it shows. 
+
+For now have a look at the following standards, which are mainly used in the GIS domain. 
 
 [WMS](https://en.wikipedia.org/wiki/Web_Map_Service), short for web map service, is a popular way of publishing maps by professional GIS software (and seldomly used by non-GISers). This format is similar to map tiles, but more generic and not so well optimized for use in web maps. A WMS image is defined by the coordinates of its corners - a calculation that Leaflet does under the hood.
+
+WMS - Web map service - mostly used in GIS systems. It request one image from the servers given a specific bounding box. Can be slow when requesting too large areas. Does not need caching. 
+
+WMTS - Web map tile service. Same principle as a WMS but now pre-rendered tiles are prepared. So rendering is done before hand and not on the fly. Takes more storage (cache) on the server side. 
+TMS - Tile map service. Our tiled services. Much simpler then a WMTS. Becuase WMTS also serves other functionality about the geo data, like a getFeatureInfo request. TMS only requires the tiles, not the geo data behind it. 
+The TMS protocol fills a gap between the very simple standard used by OpenStreetMap and the complexity of the Web Map Service standard, providing simple urls to tiles while also supporting alternate spatial referencing system. 
+
+
+A Slippy map or TMS is not one of the OGC geo standards. But it is a standard mostly used on the Web domain. Therefore we can easily use a TMS as a background layer, and Leaflet knows well how to handle this. Next we will see that adding a WMS will need some plug-ins. 
+
+### Adding a WMS 
 
 PDOK publishes also the CBS data as WMS and WFS services. Have a look at https://www.pdok.nl/geo-services/-/article/cbs-wijken-en-buurten .
 
@@ -127,14 +148,18 @@ Per `LAYER` there are multiple styles available giving you the CBS statistical d
 
 :arrow_forward: Now add this WMS layer to your map. Replace the `styles` parameter with the style layer you want to add:
 
-````javascript
+```js
 // ADD a WMS layer
-var cbs = L.tileLayer.wms('https://geodata.nationaalgeoregister.nl/wijkenbuurten2018/wms', {
+let cbs = L.tileLayer.wms('https://geodata.nationaalgeoregister.nl/wijkenbuurten2018/wms', {
         'layers': 'cbs_buurten_2018',
-        'styles': 'wijkenbuurten2018:wijkenbuurten_thema_buurten_default',
+        'styles': 'wijkenbuurten2018:wijkenbuurten_thema_buurten_gemeentewijkbuurt_percentage_eenpersoonshuishoudens',
         'srs': 'EPSG:28992',
         'format': 'image/png',
-        'transparent': true
+        'transparent': true,
+         'opacity': 0.5
     }).addTo(map);
-````
+```
 
+Until now we only put images on our map, as **tiles** and as **WMS** image. Let's see how to add more complicated vector data with goeJSON and a WFS service in [[Leaflet part 4]]
+
+:arrow_right: To [[Leaflet part 4]]!! 
