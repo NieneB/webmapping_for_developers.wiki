@@ -86,42 +86,43 @@ Initialize a map by creating a `L.map` instance with JavaScript.
 ``` js
 <script>
   //initialize the map         
-  var map = L.map('map').setView([51.9741, 5.6688], 15);
+  let map = L.map('map').setView([51.9741, 5.6688], 15);
 </script>
 ```
 
-:information_source: `var map =  L.map("map")` initializes the `map` variable and links it to our `<div id="map"></div>`. This will link the map content to the `<div>` content.
+:information_source: `let map =  L.map('map')` initializes the `map` variable and links it to our `<div id="map"></div>`. This will link the map content to the `<div>` container.
 
 :information_source: `setView()` centres the map at `([latitude, longitude], zoom level)`. The projection is Google Mercator. 
 
 Apart from the `setView` we did not pass any options when creating the map instance. So by default, all mouse and touch interactions on the map are enabled and it has zoom and attribution controls.
 
-:link: Read the [map instance](https://leafletjs.com/reference-1.5.0.html#map-example) documentation here. 
-
 The map instance is customizable with `Options`. We will come back to this later. 
 
-Let's first add our Baselayer, because we do not have a map yet. 
+:link: Read the [map instance](https://leafletjs.com/reference-1.5.0.html#map-example) documentation here. 
+
+
+Let's first add our Baselayer, because we do not have a map yet only the framework for the map. 
 
 A **Base layer** can also be called a basemap, reference map, TileLayer or tile provider. It consists of the multiple PNG images, so-called 'tiles'. It is possible to create tiles yourselves and host them yourselves. But this requires some GIS skills and map render/serving skills. Luckily there are also a lot of tile providers out there, offering you free or on subscription tile services. 
 
-:arrow_forward: Create a `L.TileLayer` with the Open Street Map provider. 
+We will add a base layer with the `L.TileLayer` instance and a Open Street Map provider. 
 
 :link: Read the [TileLayer](https://leafletjs.com/reference-1.5.0.html#tilelayer) documentation here. 
 
 
-:arrow_forward: Add a TileLayer to the map. 
+:arrow_forward: Add a TileLayer to the map with the following code:
 
 ``` js
 <script>
   //initialize the map         
-  var map = L.map('map').setView([51.9741, 5.6688], 15);
+  let map = L.map('map').setView([51.9741, 5.6688], 15);
 
   //Create base layer   
-  var backgroundMap = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-	maxZoom: 19,
-	attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-});
-  // add layer to map
+  let backgroundMap = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+  });
+  // add layer to map instance
   backgroundMap.addTo(map);
 </script>
 ```
@@ -143,26 +144,29 @@ We can also define our map options before and pass it into the map instance on c
 
 ```
 let options = {
-    zoom: 12, 
-    center: [51.9741, 5.6688],
-    maxZoom: 12,
+    zoom: 12,
+    center: [52.38031476, 4.90273476],
+    maxZoom: 19,
     minZoom: 6,
-    maxBounds:  [[40.712, -74.227],[40.774, -74.125]]
+    maxBounds: [[ 51.8716, 3.8133], [ 52.8271, 6.4494]]
 } 
 let map = L.map('map', options );
 ```
 
 :link: Use the Leaflet documentation to see all the [map options](https://leafletjs.com/reference-1.5.0.html#map-example)
 
-:arrow_forward: Change the map options. Change the center coordinates, zoom level and the bounds. For example, focus the map on a company you work for. (or use you home address).
+:arrow_forward: Change the map instance to using the options object.
+
+:arrow_forward: Change the center coordinates, zoom level and the bounds. For example, focus the map on a company you work for. (or use you home address).
 
 :information_source: Looking for a specific place to centre on? Find your coordinates here: [mapcoordinates.net](http://www.mapcoordinates.net/en)
 
 :information_source: The `minZoom` and `maxZoom` restrict the map from zooming in or out further then those zoom levels. If you want to know how far "zoomed" in you are, have a look at [this description](https://wiki.openstreetmap.org/wiki/Zoom_levels) of scales and examples about zoom levels. 
 
-:information_source: The `maxBounds` are the coordinates of a bounding box to which the user is restricted. Check the [latlngbounds](https://leafletjs.com/reference-1.5.0.html#latlngbounds) documentation. 
+:information_source: The `maxBounds` are the coordinates of a bounding box to which the user is restricted. Check the [latlngbounds](https://leafletjs.com/reference-1.5.0.html#latlngbounds) documentation. :link: Finding easy creation of bounding boxes at: https://boundingbox.klokantech.com/
 
-:link: Finding easy creation of bounding boxes see: https://boundingbox.klokantech.com/
+A **boundingbox** is an important geo type to know. It represents a rectangular geographical area on a map. Defining a bounding box works different in different frameworks. But mostly takes in 2 coordinates for 2 corners, left top and right bottom to define a rectangle. 
+
 
 > ###  :bangbang: Tip!  
 > Using these kind of map options, limits the use of the map to a great extent! When using a paid subscription plan on a tile provider this can be very useful. But also the IX design can be improved with these settings. People are directed to what you want to show them on the map and cannot "get lost" or use the map for different purposes. So do not forget about what you want the user to see and use these map options! :)
@@ -193,7 +197,7 @@ A useful (and small) plugin for example is [Leaflet-hash](http://mlevans.com/lea
 
 ```js
 // Hash in URL
-var hash = new L.Hash(map);
+let hash = new L.Hash(map);
 ```
 
 That's it!
@@ -222,4 +226,32 @@ Each object has its own set of events — see [documentation](https://leafletjs.
 
 :arrow_forward: Use the [documentation](https://leafletjs.com/reference-1.5.0.html#mouseevent) to see if you can find the clicked pixel coordinates instead of the latitude longitude coordinates. 
 
-:arrow_right: Continue to [[Leaflet part 2]] to add pop-ups, custom markers, circles and polygons to our map.
+
+### Pop-up
+
+Let’s improve our example by using a popup instead of an alert:
+
+```js
+
+let popup = L.popup();
+
+function onMapClick(e) {
+  popup
+    .setLatLng(e.latlng)
+    .setContent("You clicked the map at " + e.latlng.toString())
+    .openOn(map);
+}
+
+map.on('click', onMapClick);
+```
+
+:arrow_forward: Add the popup functionality to your map. 
+
+Read more about the `L.popup()` instance at the [documentation](https://leafletjs.com/reference-1.5.0.html#popup)
+
+Try clicking on the map and you will see the coordinates in a popup.
+
+:arrow_forward: See if you can use the [documentation](https://leafletjs.com/reference-1.5.0.html#popup) to assign a class name to your popup and change the color of the popup with CSS. 
+
+
+:arrow_right: Continue to [[Leaflet part 2]] to add points, markers, circles and polygons to our map.
