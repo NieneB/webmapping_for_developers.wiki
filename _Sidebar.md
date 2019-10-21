@@ -16,3 +16,12 @@
 1. [[MapboxGL part 3]]
 
 
+[[Making your own]]
+
+1. [[OpenMapTiles]]
+2. [[Tegola]]
+3. [[T-rex]]
+3. [[Glyphs]]
+4. [[Sprite]]
+5. Vector Tiles in [[Qgis]]
+

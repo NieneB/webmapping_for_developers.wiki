@@ -127,8 +127,6 @@ A default **Mapbox style** contains all the elements we need for a map:
 Mapbox offers us a whole range of map options. Have a look at the [documentation](https://docs.mapbox.com/mapbox-gl-js/api/#map) 
 Mapbox has some specific webGL options. Like rotating and tilting the map. 
 
-
-
 The same as for our Leaflet map:
 
 :arrow_forward: Change the center coordinates, zoom level and the bounds. For example, focus the map on a company you work for. (or use you home address).
@@ -184,34 +182,4 @@ Do you want a pop-up when someone opens you application and does not have WebGL 
     };
 ```
 
-
-## No Access token!
-
-Mapbox Studio's style editor provides the user interface where you can define your map style. Behind the scenes, Studio creates the style.json and hosts it on the Mapbox Styles API when published. This style is then accessible via endpoint to add to your map.
-
-
-
-### alternative providers
-
-Cartiqo 
-Maptiler 
-
-
-
-## Using Cartiqo
-
-
-
-
- 
-```js
-var map = new mapboxgl.Map({
-    container: 'map',
-    style: 'https://api.maptiler.com/maps/96f41b36-a033-4b38-9f22-e2f64fb3868e/style.json?key=BrAJoIaS66eahLFykljd',
-    hash: true,
-    zoom: 11,
-    pitch: 60,
-    bearing: 62.4,
-    center: [ 4.8, 52.4]
-});
-```
+:arrow_right: Continue to [[MapboxGL part 2]] to make a map without the Mapbox Access token! 
