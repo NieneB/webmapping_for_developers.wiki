@@ -1,7 +1,6 @@
-In [[Leaflet part 4]] we will add some geo data with infomation to our map. Using a GeoJSON file or a WFS containing geo-spatial data with attirbutes. The most important part is that now the styling and interaction is on the client side and so up to us! 
+In [[Leaflet part 4]] we will add some geo data with information to our map. Using a GeoJSON file or a WFS containing geo-spatial data with attributes. The most important part is that now the styling and interaction is on the client side and so up to us! 
 
 ### GeoJSON
-
 
 [GeoJSON](http://geojson.org/) is the standard data type to create web maps with. You can add this data as another map layer.
 The geodata that we want to add will be a GeoJSON file. JSON stands for JavaScript Object Notation. GeoJSON is a format for encoding a variety of geographic data structures. It’s also fairly human readable if you open it in a text editor. 
@@ -61,141 +60,185 @@ L.geoJSON(myGeojson).addTo(map);
 
 Leaflet will give it a standard style. 
 
+### Adding a WFS as GeoJSON
 
-So what if you have your own dataset, containing many features? It is going to look like a mess if we want to add that inline in the code.. In the next step we will learn how to add a separate file with data to our map. 
+https://friesewoudloper.wordpress.com/2015/05/17/het-bevragen-van-een-wfs-in-de-browser-voorbeelden-aan-de-hand-van-de-bag-service/
 
-### WFS as GeoJSON
+Let's add the municipality of Amsterdam to the map. The neighborhood, district and municipality statistics are available as a service at PDOK. See https://www.pdok.nl/geo-services/-/article/cbs-wijken-en-buurten for all the services avaialbel. 
+
+Let's look at the 2018 dataset.
+
+:arrow_forward: Open the `getCapabilities`  file of the WFS .
+
+https://geodata.nationaalgeoregister.nl/wijkenbuurten2018/wfs?&request=GetCapabilities&service=WFS
 
 
-### File GeoJSON
+We will use the WFS to request a GeoJSON file. In order to keep the service quick we will make our request as small as possible. Never request more then you need! This will only make your map slow and you will loose the users interest.. 
 
-We prepared a dataset for you that contains some sample points. But feel free to use any of your own data of your project.
+Before requesting the GeoJSON we will first add an empty GeoJSON to our map. 
 
-:bangbang: If you use your own data:
+:arrow_forward: Create a style and a GeoJSON:
+
+```js
+ let myStyle = {
+    "color": "#ff7800",
+    "weight": 5,
+    "opacity": 0.65
+};
+
+let serviceGeoJSON = L.geoJson(null, {
+    style: myStyle
+}).addTo(map);
+```
+
+:arrow_forward: Define the WFS request:
+
+```js
+let url = "https://geodata.nationaalgeoregister.nl/wijkenbuurten2018/wfs?service=WFS&version=2.0.0&"
++ "request=GetFeature&"
++ "outputFormat=application/json&"
++ "srsName=EPSG:4326&"
++ "geometryLengh=5&"
++ "TypeName=wijkenbuurten2018:cbs_buurten_2018&"
++ "propertyName=buurtnaam,aantal_inwoners,geom&"
++ "cql_filter=(water='NEE' AND gemeentenaam='Amsterdam')" 
+```
+
+Use the `DescribeFeatureType` to see all the attributes available to the feature service:
+
+https://geodata.nationaalgeoregister.nl/wijkenbuurten2018/wfs?service=WFS&version=2.0.0&request=DescribeFeatureType&TypeName=wijkenbuurten2018:cbs_buurten_2018
+
+
+:arrow_forward: Have a look at the file in your console log. Do you see how it is build up? Did we receive the right properties? 
 
 * Make sure the data is saved as a geojson file
 * in wgs84 coordinates
 * Put the coordinate precision to 5, to keep your file to a reasonable size!
 
-:arrow_forward: Test your geojson on [geojson.io](www.geojson.io) to see if you have a valid geojson file! 
 
-:arrow_forward: Download the sample [dataset](https://raw.githubusercontent.com/NieneB/Webmapping_for_beginners/gh-pages/workshop/data/All_BFRO_Reports_points.geojson) or use your own file. 
+We will use a `xhr` request. But feel free to use your own.
 
-:arrow_forward: Have a look at the file in your browser or text editor. Do you see how it is build up? It is a lot of notations! 
-
-:arrow_forward: Right click: `Save Page As...`
-
-:arrow_forward: Place the sample_points.geojson file ( or your own file ) in `yourDirectory` next to your html file! 
-
-## Adding a GeoJSON layer to Leaflet.
-
-First we will define the style for our geojson markers in our code. The sample data exists out of points which we will style as circles. If you have another kind of geometry, check the [Leaflet documentation](https://leafletjs.com/reference-1.5.0.html#geojson) on how the add your style.
-
-
-This bit of code, defines a circle marker style for our points that we add later.
-
-:arrow_forward: Copy the code between your `<script>` tags and after your previous code.
-
-``` js
-// Create a marker style
-var geojsonMarkerOptions = {
-  radius: 8,
-  fillColor: "#ff7800",
-  color: "#000",
-  weight: 1,
-  opacity: 1,
-  fillOpacity: 0.8
-};
-```
-
-This creates a object `geojsonMarkerOptions` with the properties that define the marker style. The circle will be 8 pixels in radius and orange of color. 
-
-GeoJSON objects are added to the map through a GeoJSON layer. To create it and add it to a map, we use the following code:
-
-``` js
-L.geoJSON(geojsonFeature, properties).addTo(map);
-```
-
-Alternatively, we could create an empty GeoJSON layer and assign it to a variable so that we can add more features to it later.
-
-``` js
-var myLayer = L.geoJSON().addTo(map);
-myLayer.addData(geojsonFeature);
-```
-
-In our example we create a empty geoJSON layer but do define some properties for it already! 
-
-:arrow_forward: Create an empty geojson layer by adding the following code: 
-
-``` js
-//create a empty geojson layer
-var geojson = L.geoJson(null,{
-  pointToLayer: function (feature, latlng) {
-    return L.circleMarker(latlng, geojsonMarkerOptions);
-  }
-}).addTo(map);
-```
-
-
-The `pointToLayer` is a function defining how GeoJSON points spawn Leaflet layers. It is internally called when data is added, passing the GeoJSON point feature and its LatLng. The default is to spawn a default Marker: 
-
-``` js
-function(geoJsonPoint, latlng) {
-  return L.marker(latlng);
-}
-```
-
-Instead of the default, we spawn a L.circleMarker here with our predefined options that are stored in the `geojsonMarkerOptions` object.
-
-Now it is time to add the real data to our GeoJSON object, because there is nothing to see yet!
-
+:arrow_forward: Parse the request response as a JSON object. And add it to our previously generated GeoJSON with `addData` 
 
 ```js
-var bigfootIcon = L.icon({
-  iconUrl: 'big_foot_orange.png',
-  iconSize:     [15, 25], // size of the icon
-});
-
-//create the geojson layer
-var geojson = L.geoJson(null,{
-  pointToLayer: function (geoJsonPoint, latlng) {
-  return L.marker(latlng, {icon: bigfootIcon});
-  }
-  }).addTo(map);
+let xhr = new XMLHttpRequest()
+xhr.open('GET', encodeURI(url))
+xhr.onload = function () {
+    if (xhr.status === 200) {
+        console.log(xhr.responseText)
+        serviceGeoJSON.addData(JSON.parse(xhr.responseText))
+        
+    } else {
+        alert('Request failed.  Returned status of ' + xhr.status)
+    }
+}
+xhr.send()
 ```
-
 
 ## Data driven styling
 
 In order to make our style dependent on the data we have to create a style `function` instead of an `object`. 
 
-In this code the circle marker radius will depend on the id number! 
 
-```js
- // Create a marker function
-function geojsonMarkerOptions(feature) {
-    return {
-    radius: feature.properties.id,
-    fillColor: "#ff7800",
-    color: "#000",
-    weight: 1,
-    opacity: 1,
-    fillOpacity: 0.8
-    }
-};
+:arrow_forward: Create a color scale function:
 
-//create a empty geojson layer
-var geojson = L.geoJson(null, {
-    pointToLayer: function (feature, latlng) {
-        return L.circleMarker(latlng, geojsonMarkerOptions(feature));
-    }
-}).addTo(map);
+ ```js
+function getColor(d) {
+  return d > 6000 ? '#800026' :
+      d > 5000 ? '#BD0026' :
+          d > 4000 ? '#E31A1C' :
+              d > 3000 ? '#FC4E2A' :
+                  d > 2000 ? '#FD8D3C' :
+                      d > 1000 ? '#FEB24C' :
+                          d > 500 ? '#FED976' :
+                              '#FFEDA0';
+}
 ```
 
 
 
+: arrow_forward: Create a style function: 
+
+```js
+function style(feature) {
+  return {
+      fillColor: getColor(feature.properties.aantal_inwoners),
+      weight: 2,
+      opacity: 1,
+      color: 'white',
+      dashArray: '3',
+      fillOpacity: 0.7
+  };
+}
+```
+
+:arrow_forward: Use the style function instead of the simple style object: 
+
+```js
+let serviceGeoJSON = L.geoJson(null, {
+    style: style
+}).addTo(map);
+```
+
+### Popup
+
+```js
+let serviceGeoJSON = L.geoJson(null, {
+    style: style,
+    onEachFeature: onEachFeature
+}).bindPopup(function (layer) {
+    return layer.feature.properties.buurtnaam
+})
+    .addTo(map);
+  ```
 
 
+### Highlight Feature
+
+:arrow_forward: Create functions for mouseover actions: 
+
+```js
+// Mouse interaction
+function highlightFeature(e) {
+    var layer = e.target;
+    layer.setStyle({
+        weight: 3,
+        color: '#eee000',
+    });
+    if (!L.Browser.ie && !L.Browser.opera) {
+        layer.bringToFront();
+    }
+}
+// Function for reseting highlight
+function resetHighlight(e) {
+    geojson.resetStyle(e.target);
+}
+// Function to zoom to feature
+function zoomToFeature(e) {
+    map.fitBounds(e.target.getBounds());
+}
+function onEachFeature(feature, layer) {
+    layer.on({
+        mouseover: highlightFeature,
+        mouseout: resetHighlight,
+        click: zoomToFeature
+    });
+}
+```
+
+:arrow_forward: Add the `onEachFeature` functions: 
+
+```js
+// WFS
+var geojson = L.geoJson(null,
+    {
+        style: getStyle,
+        onEachFeature: onEachFeature
+    }
+).bindPopup(function (layer) {
+        return layer.feature.properties.buurtnaam
+}).addTo(map);
+```
 
 
 

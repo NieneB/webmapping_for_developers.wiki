@@ -113,28 +113,46 @@ Showing large amounts of geo data on the web requires some tricks. Actually the 
 
 For now have a look at the following standards, which are mainly used in the GIS domain. 
 
-[WMS](https://en.wikipedia.org/wiki/Web_Map_Service), short for web map service, is a popular way of publishing maps by professional GIS software (and seldomly used by non-GISers). This format is similar to map tiles, but more generic and not so well optimized for use in web maps. A WMS image is defined by the coordinates of its corners - a calculation that Leaflet does under the hood.
+[WMS](https://en.wikipedia.org/wiki/Web_Map_Service), short for web map service, is a popular way of publishing maps by professional GIS software (and seldomly used by non-GISers). This format is similar to map tiles, but more generic and not so well optimized for use in web maps. A WMS image is defined by the coordinates of its corners - a calculation that Leaflet does under the hood. It request one image from the servers given a specific bounding box. Can be slow when requesting too large areas. Does not need caching on the server side. 
 
-WMS - Web map service - mostly used in GIS systems. It request one image from the servers given a specific bounding box. Can be slow when requesting too large areas. Does not need caching. 
+Possible requests:
 
-WMTS - Web map tile service. Same principle as a WMS but now pre-rendered tiles are prepared. So rendering is done before hand and not on the fly. Takes more storage (cache) on the server side. 
-TMS - Tile map service. Our tiled services. Much simpler then a WMTS. Becuase WMTS also serves other functionality about the geo data, like a getFeatureInfo request. TMS only requires the tiles, not the geo data behind it. 
+* `GetCapabilities`
+* `GetMap`
+* `GetFeatureInfo`
+* `GetLegendGraphic`
+* `DescribeLayer`
+
+
+[WMTS](https://en.wikipedia.org/wiki/Web_Map_Tile_Service) - Web map tile service. Same principle as a WMS but now pre-rendered tiles are prepared. So rendering is done before hand and not on the fly. Takes more storage (cache) on the server side. 
+
+Possible requests:
+
+* `GetCapabilities`
+* `GetTile`
+* `GetFeatureInfo`
+* `GetLegendGraphic`
+
+[WFS](https://en.wikipedia.org/wiki/Web_Feature_Service)
+Possible requests:
+
+* `GetCapabilities`
+* `GetFeature`
+* `DescribeFeatureType`
+
+[TMS](https://en.wikipedia.org/wiki/Tile_Map_Service) - Tile map service. Our tiled services. Much simpler then a WMTS. Because WMTS also serves other functionality about the geo data, like a getFeatureInfo request. TMS only requires the tiles, not the geo data behind it. 
 The TMS protocol fills a gap between the very simple standard used by OpenStreetMap and the complexity of the Web Map Service standard, providing simple urls to tiles while also supporting alternate spatial referencing system. 
-
-
-A Slippy map or TMS is not one of the OGC geo standards. But it is a standard mostly used on the Web domain. Therefore we can easily use a TMS as a background layer, and Leaflet knows well how to handle this. Next we will see that adding a WMS will need some plug-ins. 
 
 ### Adding a WMS 
 
 PDOK publishes also the CBS data as WMS and WFS services. Have a look at https://www.pdok.nl/geo-services/-/article/cbs-wijken-en-buurten .
 
-When a WMS is published it usually comes with a 'GetCapabilities' document, which describes which data layers and styles are available in the service. 
+When a WMS is published it comes with a 'GetCapabilities' document, which describes which data layers and styles are available in the service. 
 
-For example, have a look at the CBS Neighborhoods WMS data from 2018. 
+:arrow_forward: Have a look at the CBS Neighborhoods WMS data from 2018:
 
-```
 https://geodata.nationaalgeoregister.nl/wijkenbuurten2018/wms?&request=GetCapabilities&service=WMS
-``` 
+
 
 There are 3 layers available:
 
@@ -164,4 +182,4 @@ On [PDOK.nl](https://www.pdok.nl/) and [nationaalgeoregister.nl](http://nationaa
 
 Until now we only put images on our map, as **tiles** and as **WMS** image. Let's see how to add more complicated vector data with goeJSON and a WFS service in [[Leaflet part 4]]
 
-:arrow_right: To [[Leaflet part 4]]!! 
+:arrow_right: To [[Leaflet part 4]].

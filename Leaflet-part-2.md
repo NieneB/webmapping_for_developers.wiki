@@ -17,7 +17,7 @@ Loading in vector data to your map is much more extensive then raster data. Beca
 Therefore it is wise to only add a limited amount of vector data to your web map. Otherwise you will use too much loading time, making your map slow, or even the browser could die of too much data been tried to load in..  
 
 ### Markers, circles and custom icons
-In this part we will show you how to add small amounts of geo data. Like a point or marker where your house or office is. These things are small and Leaflet offers us quick and easy ways to handle these things! In [[Leaflet part 3]] we will look at other ways to show geo data on your map, specifically when the data gets bigger.. 
+In this part we will show you how to add small amounts of geo data. Like a point or marker where your house or office is. These things are small and Leaflet offers us quick and easy ways to handle these things! In [[Leaflet part 3]] we will look at other ways to show geo data on your map, specifically when the dataset gets bigger.
 
 Let's start by adding markers, circles and custom markers, to the map. This will probably be the most used functionallity of a small Leaflet map.  In Leaflet a **Point** takes 2 coordinates as an array called a `<LatLng>` type. See [documentation](https://leafletjs.com/reference-1.5.0.html#latlng). We can use these coordinates to display a **Marker** or a **Circle**. Let's try this! 
 
@@ -66,7 +66,7 @@ Instead of a simple marker, a circle or a circleMarker we can define our icon to
 
 Create an icon first. Find yourself a image you want to use or get the one from our repository. It can be a .png file but also .gif files are possible! 
 
-:arrow_forward: Download the [file.png](https://file.png) file.
+:arrow_forward: Download the waag [logo.png](https://raw.githubusercontent.com/NieneB/webmapping_for_developers/master/leaflet-part-2/logo.jpg) file.
 
 :arrow_forward: Create an icon: 
 

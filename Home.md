@@ -19,6 +19,7 @@ We will work with **raster tiles** in Leaflet. Starting from a simple **web** ma
 1. [[Leaflet part 1]] we will set up a Leaflet map and learn about the different options and settings.
 2. In [[Leaflet part 2]] we will add custom data to our basemap. In the form op a marker, icon, circle, polygon or small GeoJSON dataset. 
 3. in [[Leaflet part 3]] we will change the projection of the map and add some WMS layers.
+3. in [[Leaflet part 4]] we will add GeoJSON data and a WFS to the map and use some data driven styling. 
 
 MapboxGL provides us custom maps with **vector tiles**. 
 
