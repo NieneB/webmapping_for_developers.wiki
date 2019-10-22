@@ -31,7 +31,6 @@ The style definition is most commonly supplied in a `JSON` format. :link: Mapbox
 
 :arrow_forward: Also look at the [Cartiqo Documentation](https://github.com/webmapper/cartiqo-documentation)
 
-
 ![img](img/cartiqo_schema.png)
 
 I developed several styles for the Cartiqo tiles. Have a look at some more JSON style files I developed:
@@ -291,32 +290,28 @@ We can add extra Sources to the style object. For example a GeoJSON file, a diff
 Let's use the GeoJSON from the Leaflet example. 
 
 ```js
-function getGeoJSON(){
-   let data = {};
+let data = {};
 
-    // adding WFS geojson
-    let url = "https://geodata.nationaalgeoregister.nl/wijkenbuurten2018/wfs?service=WFS&version=2.0.0&"
-      + "request=GetFeature&"
-      + "outputFormat=application/json&"
-      + "srsName=EPSG:4326&"
-      + "geometryLength=5&"
-      + "TypeName=wijkenbuurten2018:cbs_buurten_2018&"
-      + "propertyName=buurtnaam,aantal_inwoners,geom&"
-      + "cql_filter=(water='NEE' AND gemeentenaam='Amsterdam')";
+// adding WFS geojson
+let url = "https://geodata.nationaalgeoregister.nl/wijkenbuurten2018/wfs?service=WFS&version=2.0.0&"
+  + "request=GetFeature&"
+  + "outputFormat=application/json&"
+  + "srsName=EPSG:4326&"
+  + "geometryLength=5&"
+  + "TypeName=wijkenbuurten2018:cbs_buurten_2018&"
+  + "propertyName=buurtnaam,aantal_inwoners,geom&"
+  + "cql_filter=(water='NEE' AND gemeentenaam='Amsterdam')";
 
-    let xhr = new XMLHttpRequest()
-    xhr.open('GET', encodeURI(url))
-    xhr.onload = function () {
-      if (xhr.status === 200) {
-        data = JSON.parse(xhr.responseText)
-
-
-      } else {
-        alert('Request failed.  Returned status of ' + xhr.status)
-      }
-    }
-    xhr.send();
-
+let xhr = new XMLHttpRequest()
+xhr.open('GET', encodeURI(url))
+xhr.onload = function () {
+  if (xhr.status === 200) {
+    data = JSON.parse(xhr.responseText)
+  } else {
+    alert('Request failed.  Returned status of ' + xhr.status)
+  }
+}
+xhr.send();
 ```
 
 ```js
