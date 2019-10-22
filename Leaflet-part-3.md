@@ -112,7 +112,8 @@ The TMS protocol fills a gap between the very simple standard used by OpenStreet
 
 Showing large amounts of geo data on the web requires some tricks. Actually the raster tiles, XYZ and TMS, are one of these tricks. A lot of geo data is converted into an png image and transferred over the web. Keep in mind it is only an image and the objects properties are lost. We can **see** it is a house, a tree or a road. Because we can interpret the colors and meanings. But the **computer does not** know what it shows. 
 
-The geo domain also has developed some good standards to transfer geo data over the web. This is the where the Open Geospatial Consortium (OGC) standards for geographic web services were first implemented. But the problem is these service work good in GIS software, it is not always as convenience to use it on the web. There is a big wall between those two domains. Recent years a lot more standards have been added by the OGC which are much more web compliant. 
+The geo domain also has developed some good standards to transfer geo data over the web. This is the where the Open Geospatial Consortium (OGC) standards for geographic web services were first implemented. They offer services to supply maps as image on the web but also services to request feature data behind the map. 
+The problem is these service work good in GIS software, but it is not always as convenience to use on the web. There is a big wall between those two domains. Recent years a lot more standards have been added by the OGC which are much more web compliant. 
 
 ![muur](img/muur.png)
 

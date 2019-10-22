@@ -7,9 +7,9 @@ But in order to do this we need to understand the style object a bit more.
 
 The map style itself is written as rules which define its visual appearance using the Mapbox GL Style Specification. It specifies:
 
-* What data to draw: [Sources](#sources)
-* What order to draw the data in: [Layers](#layers)
-* How to style the data when drawing it: [Layers](#layers)
+* What data to draw: Sources
+* What order to draw the data in: Layers
+* How to style the data when drawing it: Layers: Paint and Layout properties
 * Which fonts and icons to use: Glyphs & Fonts
 
 This is the basics of a style:
@@ -31,9 +31,8 @@ The style definition is most commonly supplied in a `JSON` format. :link: Mapbox
 
 :arrow_forward: Also look at the [Cartiqo Documentation](https://github.com/webmapper/cartiqo-documentation)
 
-This is a complete styling JSON for a map made on the cartiqo source. Using all the source layers and types. 
 
-![img](./img/layers_types_2.png)
+![img](img/cartiqo_schema.png)
 
 I developed several styles for the Cartiqo tiles. Have a look at some more JSON style files I developed:
 

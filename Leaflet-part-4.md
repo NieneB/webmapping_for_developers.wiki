@@ -62,18 +62,25 @@ Leaflet will give it a standard style.
 
 ### Adding a WFS as GeoJSON
 
-https://friesewoudloper.wordpress.com/2015/05/17/het-bevragen-van-een-wfs-in-de-browser-voorbeelden-aan-de-hand-van-de-bag-service/
+Let's add the neighborhoods of the municipality of Amsterdam to the map. The neighborhood, district and municipality statistics are available as a service at PDOK. The same as we added before as a WMS but now we will use the WFS! See https://www.pdok.nl/geo-services/-/article/cbs-wijken-en-buurten for all the services available. 
 
-Let's add the municipality of Amsterdam to the map. The neighborhood, district and municipality statistics are available as a service at PDOK. See https://www.pdok.nl/geo-services/-/article/cbs-wijken-en-buurten for all the services avaialbel. 
+:arrow_forward: Open the `getCapabilities`  file of the WFS. 
 
-Let's look at the 2018 dataset.
+    https://geodata.nationaalgeoregister.nl/wijkenbuurten2018/wfs?&request=GetCapabilities&service=WFS
 
-:arrow_forward: Open the `getCapabilities`  file of the WFS .
+:arrow_forward: Look at the Neighborhoods of 2018 data set. This is the `FeatureType` `wijkenbuurten2018:cbs_buurten_2018`  
 
-https://geodata.nationaalgeoregister.nl/wijkenbuurten2018/wfs?&request=GetCapabilities&service=WFS
+> I always use Ctrl+F to search the XML file.. 
 
+There are 3 `FeatureTypes`:
 
-We will use the WFS to request a GeoJSON file. In order to keep the service quick we will make our request as small as possible. Never request more then you need! This will only make your map slow and you will loose the users interest.. 
+* `gemeenten2018`
+* `cbs_wijken_2018`
+* `cbs_buurten_2018`
+
+We will use the WFS to request a GeoJSON file. 
+
+:arrow_forward: See the `outputFormat` parameter for the possible output types. 
 
 Before requesting the GeoJSON we will first add an empty GeoJSON to our map. 
 
@@ -91,7 +98,14 @@ let serviceGeoJSON = L.geoJson(null, {
 }).addTo(map);
 ```
 
-:arrow_forward: Define the WFS request:
+
+:arrow_forward: Use the `DescribeFeatureType` to see all the attributes available to the feature service:
+
+https://geodata.nationaalgeoregister.nl/wijkenbuurten2018/wfs?service=WFS&version=2.0.0&request=DescribeFeatureType&TypeName=wijkenbuurten2018:cbs_buurten_2018
+
+:arrow_forward: Define the WFS request. 
+
+In order to keep the service quick we will make our request as small as possible. Never request more then you need! This will only make your map slow and you will loose the users interest.. 
 
 ```js
 let url = "https://geodata.nationaalgeoregister.nl/wijkenbuurten2018/wfs?service=WFS&version=2.0.0&"
@@ -103,17 +117,6 @@ let url = "https://geodata.nationaalgeoregister.nl/wijkenbuurten2018/wfs?service
 + "propertyName=buurtnaam,aantal_inwoners,geom&"
 + "cql_filter=(water='NEE' AND gemeentenaam='Amsterdam')" 
 ```
-
-Use the `DescribeFeatureType` to see all the attributes available to the feature service:
-
-https://geodata.nationaalgeoregister.nl/wijkenbuurten2018/wfs?service=WFS&version=2.0.0&request=DescribeFeatureType&TypeName=wijkenbuurten2018:cbs_buurten_2018
-
-
-:arrow_forward: Have a look at the file in your console log. Do you see how it is build up? Did we receive the right properties? 
-
-* Make sure the data is saved as a geojson file
-* in wgs84 coordinates
-* Put the coordinate precision to 5, to keep your file to a reasonable size!
 
 
 We will use a `xhr` request. But feel free to use your own.
@@ -135,6 +138,9 @@ xhr.onload = function () {
 xhr.send()
 ```
 
+:arrow_forward: Have a look at the file in your console log. Do you see how it is build up? Did we receive the right properties? 
+
+
 > ###  :bangbang: slow?!
 > Yes, this kind of WFS request is rather slow.. Making your request as small as possible is therefore the best we can do. Even better would be if we could reduce the coordinate precision, to make our file smaller. But this is not supported by the WFS standard. An option is to host the GeoJSON file yourselves and edit it beforehand in a GIS software program to make it smaller. 
 > 
@@ -151,19 +157,17 @@ In order to make our style dependent on the data we have to create a style `func
  ```js
 function getColor(d) {
   return d > 6000 ? '#800026' :
-      d > 5000 ? '#BD0026' :
-          d > 4000 ? '#E31A1C' :
-              d > 3000 ? '#FC4E2A' :
-                  d > 2000 ? '#FD8D3C' :
-                      d > 1000 ? '#FEB24C' :
-                          d > 500 ? '#FED976' :
-                              '#FFEDA0';
+    d > 5000 ? '#BD0026' :
+    d > 4000 ? '#E31A1C' :
+    d > 3000 ? '#FC4E2A' :
+    d > 2000 ? '#FD8D3C' :
+    d > 1000 ? '#FEB24C' :
+    d > 500 ? '#FED976' :
+    '#FFEDA0';
 }
 ```
 
-
-
-: arrow_forward: Create a style function: 
+:arrow_forward: Create a style function: 
 
 ```js
 function style(feature) {

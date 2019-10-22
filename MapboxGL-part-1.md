@@ -76,6 +76,9 @@ The vector tiles come with 3 basic styles provided.
 * Light
 * Topography
 
+![img](img/cartiqo_schema.png)
+
+
 ### Setting up the basics
 
 We will start with the most basic form of using MapboxGL.js using  already provided styles and tiles from Cartiqo. In order to use the MapTiler maps we need a MapTiler account. 
