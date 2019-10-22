@@ -1,9 +1,9 @@
-# Manipulating the style with JavaScript
+## Manipulating the style with JavaScript
 
 We can change the vector tile map on the client side with JavaScript. From mouse interaction to changing colors to dynamically updating text size etc.
 But in order to do this we need to understand the style object a bit more. 
 
-### The style
+## The style
 
 The map style itself is written as rules which define its visual appearance using the Mapbox GL Style Specification. It specifies:
 
@@ -39,7 +39,7 @@ I developed several styles for the Cartiqo tiles. Have a look at some more JSON 
 * https://ta.webmapper.nl/wm/styles/data_lines.json
 * https://ta.webmapper.nl/wm/styles/1943.json
 
-#### Layers?!?! 
+## Layers?!?! 
 
 In Leaflet we call every data set or information source a **Layer**. We can have raster layers and vector layers. Even data layers, like geojson or image layers are possible. A **Layer** in Leaflet means adding some visible information from a specific source as a layer to the map. 
 
@@ -48,7 +48,7 @@ Having a source and source layers does not mean it is visible on the map! Theref
 
 So when making a MapboxGL map we need a **Source** (which can be a vector tile source) and a **Style** defining which data needs to be rendered, when and how. Actually the **sources** are defined in the **map style**. 
 
-### Get feature information in pop-up
+## Get feature information in pop-up
 
 It is very handy to see the attribute information of the feature on a mouse click. As a pop-up or in the console. This can help us to understand the vector tile source a bit more and practices our user interaction possibilities. 
 
@@ -102,7 +102,7 @@ map.on('click', function (e) {
 
 ![](img/cartiqo_schema.png)
 
-### Change a style layer
+## Change a style layer
 
 The above function shows us which data is present. The next things we will do are about the style layers. 
 
@@ -132,7 +132,7 @@ map.on('load', function () {
 });
 ```
 
-### Removing style layers
+## Removing style layers
 
 We can also remove style layers. (we cannot remove data layers in the vector tiles, because this is a given thing)
 
@@ -153,7 +153,7 @@ If you do not want to remove a layer, and keep it to later display it again, we 
 map.setLayoutProperty("place-labels", "visibility", "none")
 ``` 
 
-### Adding a style layer
+## Adding a style layer
 
 We can add more layers by using the available source. So the source is `wm_visdata` as defined in the style object. We can look at the Cartiqo content to see which data layers we can add. Then define a style. 
 We can create infinite style layers, accordingly on what data layers are available in the vector data.  So one data layer can contain multiple style layers. 
@@ -243,13 +243,13 @@ map.on('load', function(){
 })
 ``` 
 
-### Writing functions  
+## Writing functions  
 
 A fun way to make your style interactive is writing our own functions with the map methods and events. For example creating buttons to increase and decrease the font size of ALL the labels. 
 
 You can use this example or try to write your own. 
 
-#### Font size increase/decrease
+### Font size increase/decrease
 
 :arrow_forward: Add 2 buttons to the HTML with a `onclick` function:
 
@@ -283,7 +283,7 @@ const changeFontSize = function (factor) {
 ```
 This code works on (almost?) all styles! 
 
-### Add extra source
+## Add extra source
 
 We can add extra Sources to the style object. For example a GeoJSON file, a different vector tiles source, a raster map source etc. 
 
@@ -343,7 +343,7 @@ map.on('load', function (e) {
 
 :arrow_forward: Make your own GeoJSON [here](geojson.io)
 
-### Interaction on GeoJSON source
+## Interaction on GeoJSON source
 
 Next to our basic GeoJSON layer we need a Hover layer. 
 
@@ -381,7 +381,7 @@ map.on("mouseleave", "geojson-polygons", function () {
 });
 ```
 
-### Data driven styling > Using Expressions
+## Data driven styling > Using Expressions
 
 :arrow_forward: Use the [style specification](https://docs.mapbox.com/mapbox-gl-js/style-spec/) to see if you can use an `expression` to color the Neighbourhoods on the amount of inhabitants. 
 

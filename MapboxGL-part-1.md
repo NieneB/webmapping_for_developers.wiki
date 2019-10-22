@@ -1,8 +1,8 @@
-# MapboxGL.js
+## MapboxGL.js
 
 Mapbox GL JS is a JavaScript library that uses WebGL to render interactive maps from vector tiles and Mapbox styles. Different from Leaflet, we now need Vector Tiles **AND** a map style. The vector tiles come without styling so we need to solve this on the client side. 
 
-### Vector Tiles
+## Vector Tiles
 
 [Vector tiles](https://docs.mapbox.com/help/glossary/vector-tiles/
 ) are a way to deliver geographic data in small chunks to a browser or other client app. Vector tiles are similar to raster tiles but instead of raster images the data returned is a vector representation of the features in the tile. 
@@ -18,13 +18,13 @@ As the name suggests, vector tiles contain vector data instead of the rendered i
 
 ![](img/square-of-math.gif)
 
-### We will work with the Protocol buffers (Mapbox) standards 
+## We will work with the Protocol buffers (Mapbox) standards 
 
 Mapbox have defined an open standard for vector map tiles called ["vector-tile-spec"](https://github.com/mapbox/vector-tile-spec) which uses [Google protocol buffers](https://developers.google.com/protocol-buffers) for space-efficient data serialisation. Web Mercator is the projection of reference, but vector tiles may be used to represent data with any projection and tile extent scheme. It is also tied to the Mapnik rendering engine, using a "serialized version of the internal data that Mapnik uses".
 
 More about mapbox vector tile: https://www.mapbox.com/vector-tiles/specification/
 
-### Vector Tile Providers
+## Vector Tile Providers
 
 Mapbox provides some basic styles and tiles. You can start using Mapbox services for free. But when hosting a lot of your data on their services or using their service for commercial goals Mapbox has a pricing plan.
 
@@ -42,7 +42,7 @@ Alternative Tile providers:
 * [Gemeente Amsterdam beta](https://api.data.amsterdam.nl/api/) 
 * [Webmapper Cartiqo beta](https://cartiqo.nl/)
 
-### Making Vector Tiles
+## Making Vector Tiles
 
 Making your own tiles is possible. You can find a list of all tile generators [here](https://github.com/mapbox/awesome-vector-tiles). 
 
@@ -62,7 +62,7 @@ Hosting
 * [Geoserver](https://docs.geoserver.org/stable/en/user/extensions/vectortiles/)
 * [OpenMapTilse Server](https://openmaptiles.com/server/) from MapTiler
 
-### Cartiqo
+## Cartiqo
 
 For this workshop we use the Vector Tiles of Cartiqo.
 
@@ -79,7 +79,7 @@ The vector tiles come with 3 basic styles provided.
 ![img](img/cartiqo_schema.png)
 
 
-### Setting up the basics
+## Setting up the basics
 
 We will start with the most basic form of using MapboxGL.js using  already provided styles and tiles from Cartiqo. In order to use the MapTiler maps we need a MapTiler account. 
 
@@ -218,7 +218,7 @@ There is also a button for displaying a full screen map:
 map.addControl(new mapboxgl.FullscreenControl({container: document.querySelector('body')}));
 ```
 
-####  WebGL support
+##  WebGL support
 
 Do you want a pop-up when someone opens you application and does not have WebGL support? Add the following code to your JavaSript file:
 

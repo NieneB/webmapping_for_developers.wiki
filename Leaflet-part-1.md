@@ -162,7 +162,7 @@ A **boundingbox** is an important geo type to know. It represents a rectangular 
 > Using these kind of map options, limits the use of the map to a great extent! When using a paid subscription plan on a tile provider this can be very useful. But also the IX design can be improved with these settings. People are directed to what you want to show them on the map and cannot "get lost" or use the map for different purposes. So do not forget about what you want the user to see and use these map options! :)
 
 
-### Different tiles
+## Different tiles
 
 There are many different tile providers! Just copy their example code, replacing your own code starting from `L.tileLayer (... );` Have a look at this [Leaflet provider preview](https://leaflet-extras.github.io/leaflet-providers/preview/) application.
 
@@ -170,7 +170,7 @@ There are many different tile providers! Just copy their example code, replacing
 
 :arrow_forward: What happens if you add multiple base layers to your map?
 
-### Plug-in Hash
+## Hash Plug-in 
 
 Leaflet.js contains only the most basic task for making a web map. That why it is so light-weight and fast. Ideal for small maps on mobile applications with limited internet access. 
 
@@ -217,7 +217,7 @@ Each object has its own set of events — see [documentation](https://leafletjs.
 :arrow_forward: Use the [documentation](https://leafletjs.com/reference-1.5.0.html#mouseevent) to see if you can find the clicked pixel coordinates instead of the latitude longitude coordinates. 
 
 
-### Pop-up
+## Pop-up
 
 Let’s improve our example by using a popup instead of an alert:
 

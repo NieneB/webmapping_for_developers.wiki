@@ -1,6 +1,4 @@
-In [[Leaflet part 4]] we will add some geo data with information to our map. Using a GeoJSON file or a WFS containing geo-spatial data with attributes. The most important part is that now the styling and interaction is on the client side and so up to us! 
-
-### GeoJSON
+## GeoJSON
 
 [GeoJSON](http://geojson.org/) is the standard data type to create web maps with. You can add this data as another map layer.
 The geodata that we want to add will be a GeoJSON file. JSON stands for JavaScript Object Notation. GeoJSON is a format for encoding a variety of geographic data structures. It’s also fairly human readable if you open it in a text editor. 
@@ -60,7 +58,7 @@ L.geoJSON(myGeojson).addTo(map);
 
 Leaflet will give it a standard style. 
 
-### Adding a WFS as GeoJSON
+## Adding a WFS as GeoJSON
 
 Let's add the neighborhoods of the municipality of Amsterdam to the map. The neighborhood, district and municipality statistics are available as a service at PDOK. The same as we added before as a WMS but now we will use the WFS! See https://www.pdok.nl/geo-services/-/article/cbs-wijken-en-buurten for all the services available. 
 
@@ -190,7 +188,7 @@ let serviceGeoJSON = L.geoJson(null, {
 }).addTo(map);
 ```
 
-### Popup
+## Popup
 
 ```js
 let serviceGeoJSON = L.geoJson(null, {
@@ -203,7 +201,7 @@ let serviceGeoJSON = L.geoJson(null, {
   ```
 
 
-### Highlight Feature
+## Highlight Feature
 
 :arrow_forward: Create functions for mouseover actions: 
 

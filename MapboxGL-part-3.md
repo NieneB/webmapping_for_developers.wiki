@@ -2,33 +2,9 @@
 
 Instead of manipulating a style object we can also make our own style json. 
 
+:arrow_forward: Create a style object in your JavaScript `main.js` file. Or create a separate `style.json` file. 
 
-## The style
-
-The map style itself is written as rules which define its visual appearance using the Mapbox GL Style Specification. It specifies:
-
-* What data to draw: [Sources](#sources)
-* What order to draw the data in: [Layers](#layers)
-* How to style the data when drawing it: [Layers](#layers)
-* Which fonts and icons to use: [Glyphs & Fonts](#glyps--fonts),   [Sprites & Icons](#sprites--icons)
-
-This is the basics of a style:
-
-```js
-var mystyle = {
-    "version": 8,
-    "name": "Mijn eigen Stijl",
-    "sprite": "url",
-    "glyphs": "url/{fontstack}/{range}.pbf",
-    "sources": {...},
-    "layers": [...]
-}
-```
-:arrow_forward: Create a style object in your JavaScript `main.js` file. 
-
-The 2 most important for now are the `sources` and the `layers`. The sources tell us where our data is coming from. Vector Tiles or GeoJSON data for example. By setting `layers` we can style every separate layer available in the vector tiles and assigning it colours etc. 
-
-In order to use this we need to create a style object in JavaScript and add it to the map definition, instead of the mapbox url. We can also remove the access token now. 
+:arrow_forward: Change the map style to your style object:d
 
 ```js
 var map = new mapboxgl.Map({
@@ -42,34 +18,66 @@ var map = new mapboxgl.Map({
     });
 ```
 
-:arrow_forward: Change the mapbox url style into your own style object
+## Add a source
 
-:arrow_forward: Remove your mapbox access token.
+For now we start with 1 source, namely our vector tiles that are hosted on Maptiler. 
 
-## Sources
+:arrow_forward: Go to your Maptiler account and get the Cartiqo tile source url. 
 
-For now we start with 1 source, namely our vector tiles that are hosted by PDOK:
+You can use a `tile.json` source or the `xyz` tile source. It looks something like this:
+
+    https://api.maptiler.com/tiles/a8d5fe6e-07e0-4e0a-b4f9-d54742c99a84/tiles.json?key=
+    
+    https://api.maptiler.com/tiles/a8d5fe6e-07e0-4e0a-b4f9-d54742c99a84/{z}/{x}/{y}.pbf?key=
+
+:arrow_forward: Define the source in your style object:
 
 ```
 "sources": {
-    "pdok":{
+    "cartiqo":{
         "type": "vector",
-        "tiles":  ["http://geodata.nationaalgeoregister.nl/beta/topotiles/{z}/{x}/{y}.pbf"]
+        "tiles":  ["https://api.maptiler.com/tiles/a8d5fe6e-07e0-4e0a-b4f9-d54742c99a84/{z}/{x}/{y}.pbf?key="]
     }
 },
 ```
 
-:arrow_forward: Add this source to your `style` object.
+:information_source: The source name we give to it is `cartiqo` but you can give it any name you like.  
 
-:information_source: The source name we give to it is `pdok` 
+:information_source: The type of source is `vector` and the url to the tiles is given.
 
-:information_source: The type of source is `vector` and the url to the tiles is given. 
+
+#### Tile json
+
+A tile json is a JSON format to describe a vector tile source. Check the specs https://github.com/mapbox/tilejson-spec. It is not obliged to use, but when using MapboxGL.js it gives some extra functionality. For example, **overzooming** is enabled when using a tilejson source. 
 
 ## Layers
 
-Next we can create layers, accordingly on what layers are available in the vector data. The first layer is a background layer with the background fill color white. Then we call a `admin` layer which is available in the vector tiles. We apply a filter to the layer in order to get only the province boundaries. 
+Next we can create layers, accordingly on what layers are available in the vector data. The first layer we add is a background layer with the background fill color white. 
+
+:arrow_forward: Create a background layer.
 
 ```
+"layers":[ 
+    { 
+        "id":  "background",
+        "type": "background",
+        "paint": {
+            "background-color":"#FFFFFF"
+        }
+    }
+]
+```
+
+
+:information_source: The `"id"` is a custom name you give to the layer. You can give it any name you like.
+
+:information_source: `"type"` is the rendering type of the layer. It can be one of `fill`, `line`, `symbol`, `circle`, `fill-extrusion`, `raster` or `background`. 
+
+:arrow_forward: Have a look at the style specification for all the different layer types: https://docs.mapbox.com/mapbox-gl-js/style-spec/#layers
+
+We can go on and on with adding layers. Try to add for all the types one layer! 
+
+```js
 "layers":[ 
         { 
             "id":  "background",
@@ -79,49 +87,29 @@ Next we can create layers, accordingly on what layers are available in the vecto
                 }
         },
         {
-            "id": "admin",
+            "id": "water",
+            "source": "cartiqo",
+            "source-layer": "water",
             "type": "fill",
-            "source": "pdok",
-            "source-layer": "admin",
-            "maxzoom": 22,
-            "minzoom": 0,
-            "filter": ["==", "lod1", "province"],
-            "paint": {
-                "fill-color" :"#54D8CC",
-                "fill-outline-color": "#ffffff"
+            "paint":{
+                "fill-color": "blue"
             }
         }
     ]
 ```
 
-:arrow_forward: Add these `layers` to your `style` object.
-
-:information_source: The `"id"` is a custom name you give to the layer. You can give it any name you like.
-
-:information_source: The `"source"` is the name of the source provided in the beginning of the style object. We called it `"pdok"`.
+:information_source: The `"source"` is the name of the source provided in the beginning of the style object. We called it `"cartiqo"`.
 
 :information_source: The `"source-layer"` is the name of the data layer in the vector tiles. This information is fixed. We provided all the names of the layers for you already. A bit further on we will explain how you can request the vector tile information. 
-
-:information_source: `"type"` is the rendering type of the layer. It can be one of `fill`, `line`, `symbol`, `circle`, `fill-extrusion`, `raster` or `background`. 
 
 :information_source: `"paint"` Default paint properties for this layer.
 
 There are more options you can give to a layer. For example:
 
- - filter
- - minzoom
- - maxzoom
-
-
-We can go on and on with adding layers.
-
-:arrow_forward: Have a look at http://geodata.nationaalgeoregister.nl/beta/topotiles-viewer/styles/achtergrond.json to see a complete styling JSON for getting a map of the Netherlands. 
-
-:arrow_forward: Also have a look at the [PDOK Vector Tile documentation](https://github.com/PDOK/vectortiles-bgt-brt ) on how the vector tile set is build up.
-
-![pdok tiles 1](https://github.com/PDOK/vectortiles-bgt-brt/raw/master/img/schema_1.png)
-![pdok tiles](https://raw.githubusercontent.com/PDOK/vectortiles-bgt-brt/master/img/schema_2.png)
-
+- layout
+- filter
+- minzoom
+- maxzoom
 
 
 ##  Fill-Extrusion
@@ -136,7 +124,7 @@ The type of layer is `fill-extrusion`:
 {
     "id": "building_extrusion",
     "type": "fill-extrusion",
-    "source": "pdok",
+    "source": "cartiqo",
     "source-layer":"urban",
     "maxzoom": 22,
     "minzoom": 11,
@@ -160,7 +148,6 @@ Change your map settings so you get a nice view. Change colors, add extrusions a
 :link: Make use of the Mapbox style spec: https://www.mapbox.com/mapbox-gl-js/style-spec/ 
 
 :link: Mapbox also provides a lot of examples: https://www.mapbox.com/mapbox-gl-js/example/simple-map/
-
 
 
 ## Some styling tips.
@@ -187,18 +174,22 @@ We add the `glyphs` reference at the top of our style specification.
     "layers": [...]
 }
 ```
-    https://ta.webmapper.nl/wm/glyphs/{fontstack}/{range}.pbf
+
 
 
 Using Mapbox fonts is possible by adding the glyphs to the style.json:
 
     "glyphs": "mapbox://fonts/openmaptiles/{fontstack}/{range}.pbf",
 
-But you do need your mapbox access token again. 
+But you do need your mapbox access token. 
 
 If you do not want to depend on the Mapbox token we can use free providers or make our own. For example using fonts from openmaptiles:
 
     "glyphs": "http://fonts.openmaptiles.org/{fontstack}/{range}.pbf",
+
+Or the ones form Webmapper:
+
+    "glyphs": "https://ta.webmapper.nl/wm/glyphs/{fontstack}/{range}.pbf",
 
 In the advanced tutorial [[Glyphs]] you can learn how to transform you own font to pbf range. 
 
@@ -208,11 +199,10 @@ Now we can add a label layer of type `symbol` :
 {
     "id": "high_prior_labels",
     "type": "symbol",
-    "source": "pdok",
-    "source-layer": "label",
+    "source": "cartiqo",
+    "source-layer": "labels",
     "maxzoom": 20,
     "minzoom": 5,
-    "filter": ["==", "z_index", 1000000],
     "layout": {
         "visibility": "visible",
         "symbol-placement": "point",
@@ -242,10 +232,9 @@ Then `"text-font":"["Open Sans Regular"]` gets the Open Sans font which is avail
 
 `"text-size"` and `"text-color"` are also very important! 
 
-:arrow_forward: Add labels to your map! Use the PDOK labels. In the [PDOK vector Tile Documentation](https://github.com/PDOK/vectortiles-bgt-brt) you can find the layer name. 
+:arrow_forward: Add labels to your map! 
 
-
-### Glyph sources:
+### Alternative Glyph sources:
 
 [Mapbox Fonts]()
 
@@ -297,6 +286,7 @@ This means that you can reference an icon by name, such as "airport-15", and our
 In order to create your own sprites and self-host them via HTTP, you need to use the spritezero-cli. See the advanced [[Sprite]] tutorial to make them yourself. 
 
 For now we can use the OpenMaptile sprites. If you have a look at the
+
 [Openmaptiles Github](https://github.com/openmaptiles/klokantech-basic-gl-style) you can find the available icons and their reference name. 
 
 Use this sprite source in your `style.json`: 
@@ -310,21 +300,15 @@ To make a icon in your map we need a layer with type `symbol`:
  {
     "id": "poi-park",
     "type": "symbol",
-    "source": "oms",
-    "source-layer": "poi",
+    "source": "cartiqo",
+    "source-layer": "pois",
     "minzoom": 15,
     "filter": [
         "all",
         [
-            "==",
-            "$type",
-            "Point"
-        ],
-        [
             "in",
-            "subclass",
-            "park",
-            "playground"
+            "type",
+            "public_space"
         ]
     ],
     "layout": {
@@ -353,7 +337,7 @@ To make a icon in your map we need a layer with type `symbol`:
 :information_source: In the `layout` we specify the `"icon-image"` to use. This is the reference name that is defined in the sprite.json file. 
 
 
-### Sprite sources:
+### Alternative Sprite sources:
 
 [Openmaptiles](https://github.com/openmaptiles/klokantech-basic-gl-style)
 
@@ -363,3 +347,6 @@ To make a icon in your map we need a layer with type `symbol`:
 
     "sprite": "https://maps.tilehosting.com/styles/basic/sprite"
 
+Webmapper
+
+    "sprite": "https://ta.webmapper.nl/wm/sprites/wm_sprite"

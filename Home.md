@@ -7,7 +7,6 @@ The team from [Webmapper](http://www.webmapper.nl "What the map can be") develop
 
 *Webmapper is a cartographic development and consultancy company based in Utrecht, the Netherlands. They make geographic applications for the web with special attention for web-cartography.* 
 
-
 ## Presentation
 
 This workshop will start with a [presentation](https://github.com/NieneB/webmapping_for_developers) to introduce the basic concepts that are needed to do this workshop. 
@@ -21,7 +20,7 @@ We will work with **raster tiles** in Leaflet. Starting from a simple **web** ma
 3. in [[Leaflet part 3]] we will change the projection of the map and add some WMS layers.
 3. in [[Leaflet part 4]] we will add GeoJSON data and a WFS to the map and use some data driven styling. 
 
-MapboxGL provides us custom maps with **vector tiles**. 
+We will work with **vector tiles** in MapboxGL. Setting up a basic map, manipulating the style with JavaScript and designing our own style object.  
 
 1. [[MapboxGL part 1]] let's us set up a simple map with mapbox as a provider. 
 2. [[MapboxGL part 2]] we will move to custom tiles and learn how to make the map interactive and make small changes to the style with javascript.

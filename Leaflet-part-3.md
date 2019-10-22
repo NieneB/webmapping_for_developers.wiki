@@ -1,4 +1,4 @@
-# Changing the projection
+## Changing the projection
 
 In this step we will change the map projection and add some Dutch reference maps. 
 
@@ -66,8 +66,8 @@ let map = L.map('map', {
     center: [51.9741, 5.6688] //webmercator coördinates
 });
 ```
-:information_source: NOTE! The map will use the zoom levels of the RDnew projection but the coordinates of the center are still in Web Mercator. Leaflet will solve this automagically.  
 
+:bangbang: The map will use the zoom levels of the RDnew projection but the coordinates of the center are still in WGS84. Leaflet will solve this automagically.  
 
 Now we are ready to use a background map of PDOK, instead of the Open Street Map background. We're all set to add the reference map _BRT Achtergrondkaart_ from PDOK using the TMS protocol.
 
@@ -149,7 +149,7 @@ Possible requests:
 
 Data comes back as an GML or JSON for example. 
 
-### Adding a WMS from CBS
+## Adding a WMS from CBS
 
 PDOK publishes also the CBS data as WMS and WFS services. Have a look at https://www.pdok.nl/geo-services/-/article/cbs-wijken-en-buurten .
 
