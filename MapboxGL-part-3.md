@@ -161,6 +161,32 @@ var wurjson = {
 ```
 
 
+##  Fill-Extrusion
+
+Do you want this cool 3D effect? This is called `fill-extrusion`.
+
+A fill-extrusion is only possible on polygons! 
+
+The type of layer is `fill-extrusion`:
+
+```
+{
+    "id": "building_extrusion",
+    "type": "fill-extrusion",
+    "source": "pdok",
+    "source-layer":"urban",
+    "maxzoom": 22,
+    "minzoom": 11,
+    "paint": {
+        "fill-extrusion-height": 20,
+        "fill-extrusion-color": "#f37788",
+        "fill-extrusion-opacity": 0.9
+    }
+}
+```
+
+:arrow_forward: Try to get one or more layers in fill-extrusion. (extrusion == 2,5D )
+
 
 ## Make a beautiful map visualization. 
 
