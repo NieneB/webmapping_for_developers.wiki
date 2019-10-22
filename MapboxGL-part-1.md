@@ -60,7 +60,7 @@ Online hosting:
 Hosting 
 
 * [Geoserver](https://docs.geoserver.org/stable/en/user/extensions/vectortiles/)
-* [OpenMapTilse Server](https://openmaptiles.com/server/) from MapTiler
+* [OpenMapTile Server](https://openmaptiles.com/server/) from MapTiler
 
 ## Cartiqo
 

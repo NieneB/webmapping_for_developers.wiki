@@ -151,7 +151,7 @@ Data comes back as an GML or JSON for example.
 
 ## Adding a WMS from CBS
 
-PDOK publishes also the CBS data as WMS and WFS services. Have a look at https://www.pdok.nl/geo-services/-/article/cbs-wijken-en-buurten .
+PDOK publishes also the [CBS](https://www.cbs.nl/) (centraal bureau voor statestiek) data as WMS and WFS services. Have a look at https://www.pdok.nl/geo-services/-/article/cbs-wijken-en-buurten .
 
 When a WMS is published it comes with a 'GetCapabilities' document, which describes which data layers and styles are available in the service. 
 

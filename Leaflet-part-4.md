@@ -249,4 +249,4 @@ var geojson = L.geoJson(null,
 ```
 
 
-
+:arrow_right: To [[MapboxGL part 1]].
