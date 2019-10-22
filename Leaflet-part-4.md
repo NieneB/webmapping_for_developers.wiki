@@ -135,6 +135,12 @@ xhr.onload = function () {
 xhr.send()
 ```
 
+> ###  :bangbang: slow?!
+> Yes, this kind of WFS request is rather slow.. Making your request as small as possible is therefore the best we can do. Even better would be if we could reduce the coordinate precision, to make our file smaller. But this is not supported by the WFS standard. An option is to host the GeoJSON file yourselves and edit it beforehand in a GIS software program to make it smaller. 
+> 
+> ###  :bangbang: Good news! Development WFS 3.0 or OGC API Features
+> Good news, the WFS 3.0 standard is on the way. This defines a standard for a Rest API feature service. Bridging the gap between the cumbersome gis services and the web. It will enable web developers to quickly request geo features as GeoJSON. Have a look at the https://github.com/opengeospatial/ogcapi-features for more information. 
+
 ## Data driven styling
 
 In order to make our style dependent on the data we have to create a style `function` instead of an `object`. 
