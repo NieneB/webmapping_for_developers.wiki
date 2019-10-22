@@ -122,43 +122,6 @@ We can go on and on with adding layers.
 ![pdok tiles 1](https://github.com/PDOK/vectortiles-bgt-brt/raw/master/img/schema_1.png)
 ![pdok tiles](https://raw.githubusercontent.com/PDOK/vectortiles-bgt-brt/master/img/schema_2.png)
 
-## Adding a GeoJSON
-We can add multiple sources to our style spec. Let's add some points from the GeoJSON. 
-
-### Make a GeoJSON
-
-:arrow_forward: In the `main.js` make a GeoJSON object
-
-```js
-
-// Make a GEOJSON
-var wurjson = {
-    "type": "FeatureCollection",
-    "name": "15yrMGI",
-    "crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
-    "features": [
-        { "type": "Feature", "properties": { "fid": 0, "height": 60 }, "geometry": { "type": "Point", "coordinates": [5.66647, 51.98514] } },
-        { "type": "Feature", "properties": { "fid": 1, "height": 45 }, "geometry": { "type": "Point", "coordinates": [5.66801, 51.9864] } },
-        { "type": "Feature", "properties": { "fid": 2, "height": 100 }, "geometry": { "type": "Point", "coordinates": [5.66361, 51.98531] } },
-        { "type": "Feature", "properties": { "fid": 3, "height": 30 }, "geometry": { "type": "Polygon", "coordinates": [[[5.66554, 51.98675], [5.66832, 51.9875], [5.66778, 51.98825], [5.66602, 51.98779], [5.66591, 51.98784], [5.66501, 51.98758], [5.66498, 51.98753], [5.66554, 51.98675]]] } }
-    ]
-};
-```
-
-
-:arrow_forward: Add a extra source to your style object:
-
-```
-"sources": {
-    "pdok":{
-        "type": "vector",
-        "tiles":  ["http://geodata.nationaalgeoregister.nl/beta/topotiles/{z}/{x}/{y}.pbf"]
-    },
-    "geojsonData":{
-
-    }
-},
-```
 
 
 ##  Fill-Extrusion
@@ -208,7 +171,6 @@ Change your map settings so you get a nice view. Change colors, add extrusions a
 * Using a lot a fill-extrusions will also make your map slow. 
 
 
-
 ## Glyphs & Fonts
 
 In order to add labels we need a font. Fonts have also to be converted to `pbf`, in order to render them with WebGL, these are called Glyphs. Mapbox provides some fonts glyphs but then there are also some open source alternatives and of course we can host them ourselves. (see Advanced [[Glyps]], [[Fonts]])
@@ -225,6 +187,8 @@ We add the `glyphs` reference at the top of our style specification.
     "layers": [...]
 }
 ```
+    https://ta.webmapper.nl/wm/glyphs/{fontstack}/{range}.pbf
+
 
 Using Mapbox fonts is possible by adding the glyphs to the style.json:
 

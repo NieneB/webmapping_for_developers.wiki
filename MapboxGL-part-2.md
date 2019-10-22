@@ -341,7 +341,6 @@ map.on('load', function (e) {
 });
 ```
 
-
 :information_source: with `map.addSource` we add an extra source to the map. 
 
 :information_source: `map.addLayer` adds an extra layer to the map, **on top off** the map. 
@@ -387,8 +386,6 @@ map.on("mouseleave", "geojson-polygons", function () {
   map.setFilter("geojson-polygons-hover", ["==", "buurtnaam", ""]);
 });
 ```
-
-
 
 ### Data driven styling > Using Expressions
 

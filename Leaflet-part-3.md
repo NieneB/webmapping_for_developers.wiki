@@ -94,22 +94,27 @@ PDOK provides a few styles of the map:
 - pastel
 - water
 
-See the [NGR](http://www.nationaalgeoregister.nl/geonetwork/srv/dut/catalog.search#/metadata/3373be8c-8539-4763-bc22-eba23ac1898f) for all the available tile urls. 
+See the [PDOK](https://www.pdok.nl/introductie/-/article/basisregistratie-topografie-achtergrondkaarten-brt-a-) for the available TMS tile urls. 
 
 :bangbang: Did you see that your markers, circle and polygon are still on the right location? Even though you gave the coordinates in WGS84 system. Leaflet transforms these coordinates on the fly! How awesome is that?! 
 
 ## What is a TMS? 
-The geo domain has developed some good standards to transfer geo data over the web. This is the where the Open Geospatial Consortium (OGC) standards for geographic web services were first implemented. But the problem is these service work good in GIS software, it is not always as convenience to use it on the web. There is a big wall between those two domains. Recent years a lot more standards have been added by the OGC which are much more web compliant. 
 
-![muur](img/muur.png)
+The tiles PDOK provide are are TMS. A [Tile Map Service](https://en.wikipedia.org/wiki/Tile_Map_Service) is NOT a OGC standard. But a [OSGEO community](https://wiki.osgeo.org/wiki/Tile_Map_Service_Specification) standard. Like the XYZ scheme (from google and osm) it is widely used on the web. The difference between XYZ and a TMS is the origin. For a XYZ scheme it is top left, for the TMS it is bottom left. Therefore the y-axes has to be flipped. Leaflet solves this with our `tms: true` property. 
 
+[TMS](https://en.wikipedia.org/wiki/Tile_Map_Service) - Tile map service. Our tiled services. 
 
-The tiles PDOK provide are are TMS. A [Tile Map Service](https://en.wikipedia.org/wiki/Tile_Map_Service) is the OSG standard equivalent for a XYZ tile map. The XYZ scheme is widely used on the web, by for example google. The difference between the 2 is the origin. For a XYZ scheme it is top left, for the TMS it is bottom left. Therefore the y-axes has to be flipped. Leaflet solves this with our `tms: true` property. 
+A TMS does not support the geodata information behind the tiles. (a WMTS does! See next paragraph)
 
+The TMS protocol fills a gap between the very simple standard used by OpenStreetMap and the complexity of the Web Map Service standard, providing simple urls to tiles while also supporting alternate spatial referencing system. 
 
-## WMS services
+## OGC - WMS, WMTS and WFS services
 
 Showing large amounts of geo data on the web requires some tricks. Actually the raster tiles, XYZ and TMS, are one of these tricks. A lot of geo data is converted into an png image and transferred over the web. Keep in mind it is only an image and the objects properties are lost. We can **see** it is a house, a tree or a road. Because we can interpret the colors and meanings. But the **computer does not** know what it shows. 
+
+The geo domain also has developed some good standards to transfer geo data over the web. This is the where the Open Geospatial Consortium (OGC) standards for geographic web services were first implemented. But the problem is these service work good in GIS software, it is not always as convenience to use it on the web. There is a big wall between those two domains. Recent years a lot more standards have been added by the OGC which are much more web compliant. 
+
+![muur](img/muur.png)
 
 For now have a look at the following standards, which are mainly used in the GIS domain. 
 
@@ -133,17 +138,17 @@ Possible requests:
 * `GetFeatureInfo`
 * `GetLegendGraphic`
 
-[WFS](https://en.wikipedia.org/wiki/Web_Feature_Service)
+[WFS](https://en.wikipedia.org/wiki/Web_Feature_Service) - Web Feature Service. To request the actual geographic features as vectors for requesting, manipulation and analyzing.
+
 Possible requests:
 
 * `GetCapabilities`
 * `GetFeature`
 * `DescribeFeatureType`
 
-[TMS](https://en.wikipedia.org/wiki/Tile_Map_Service) - Tile map service. Our tiled services. Much simpler then a WMTS. Because WMTS also serves other functionality about the geo data, like a getFeatureInfo request. TMS only requires the tiles, not the geo data behind it. 
-The TMS protocol fills a gap between the very simple standard used by OpenStreetMap and the complexity of the Web Map Service standard, providing simple urls to tiles while also supporting alternate spatial referencing system. 
+Data comes back as an GML or JSON for example. 
 
-### Adding a WMS 
+### Adding a WMS from CBS
 
 PDOK publishes also the CBS data as WMS and WFS services. Have a look at https://www.pdok.nl/geo-services/-/article/cbs-wijken-en-buurten .
 
@@ -152,7 +157,6 @@ When a WMS is published it comes with a 'GetCapabilities' document, which descri
 :arrow_forward: Have a look at the CBS Neighborhoods WMS data from 2018:
 
 https://geodata.nationaalgeoregister.nl/wijkenbuurten2018/wms?&request=GetCapabilities&service=WMS
-
 
 There are 3 layers available:
 
@@ -178,8 +182,9 @@ let cbs = L.tileLayer.wms('https://geodata.nationaalgeoregister.nl/wijkenbuurten
     }).addTo(map);
 ```
 
-On [PDOK.nl](https://www.pdok.nl/) and [nationaalgeoregister.nl](http://nationaalgeoregister.nl/) we can find many more WMS services! 
+On [PDOK.nl](https://www.pdok.nl/) and [nationaalgeoregister.nl](http://nationaalgeoregister.nl/) we can find many more WMS and WFS services! 
 
-Until now we only put images on our map, as **tiles** and as **WMS** image. Let's see how to add more complicated vector data with goeJSON and a WFS service in [[Leaflet part 4]]
+Until now we only put images on our map, as **tiles** and as **WMS** image. Let's see how to add more complicated vector data with GeoJSON and a WFS service in [[Leaflet part 4]]
+
 
 :arrow_right: To [[Leaflet part 4]].

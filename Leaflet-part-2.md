@@ -87,6 +87,7 @@ See the [marker docs](http://leafletjs.com/reference-1.1.0.html#marker) and the 
 let markerLogo = L.marker([52.372825, 4.900321], {icon: customIcon}).addTo(map);
 ```
 
+:arrow_forward: Use the documentation and Leaflet examples to make your customIcon more custom!
 
 :arrow_right: Let's go to [[Leaflet part 3]] to add more kinds of geo data to our map! 
 
